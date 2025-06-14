@@ -115,6 +115,13 @@
       left: -10px;
       top: 0;
     }
+
+    @media (min-width: 992px) {
+      .carousel-item img,
+      .carousel-item video {
+        max-height: 70vh;
+      }
+    }
   </style>
 </head>
 <body>
@@ -128,8 +135,9 @@
   </header>
 
   <div class="container">
-  <!-- =====================  FOTOS  ===================== -->
-<section id="fotos" class="my-5">
+    <div class="row g-lg-4">
+<!-- =====================  FOTOS  ===================== -->
+<section id="fotos" class="my-5 col-12 col-lg-6">
   <h2 class="text-center mb-4">Nossas Fotos</h2>
 
   <div id="photoCarousel" class="carousel slide" data-bs-ride="carousel">
@@ -251,7 +259,7 @@
 </section>
 
 <!-- =====================  VÍDEOS  ===================== -->
-<section id="videos" class="my-5">
+<section id="videos" class="my-5 col-12 col-lg-6">
   <h2 class="text-center mb-4">Nossos Vídeos</h2>
 
   <div id="videoCarousel" class="carousel slide" data-bs-ride="carousel">
@@ -359,7 +367,7 @@
     </button>
   </div>
 </section>
-
+    </div>
 
     <!-- Frases & Piadas internas -->
     <blockquote>
