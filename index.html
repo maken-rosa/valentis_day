@@ -133,6 +133,51 @@
       color: inherit;
       margin: 1.5rem 0 0;
     }
+    .quotes-wrapper { position: relative; }
+    .quote-layered {
+      display: grid;
+      position: relative;
+      margin-bottom: 0;
+    }
+    .quote-layer {
+      grid-area: 1 / 1 / 2 / 2;
+      transition: opacity .25s ease;
+    }
+    .quote-layer-alt {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .quotes-wrapper.autistinha-mode .quote-layer-default { opacity: 0; }
+    .quotes-wrapper.autistinha-mode .quote-layer-alt { opacity: 1; }
+    .quotes-wrapper.autistinha-mode .quote-layer-alt .alt-autistinha::after { opacity: .85; }
+    .tdh-keyword {
+      color: inherit;
+      font-weight: 700;
+      transition: color .2s ease, text-shadow .2s ease;
+    }
+    .tdh-keyword.active {
+      color: var(--pop-color, var(--accent));
+      text-shadow: 0 0 12px rgba(255,255,255,.4);
+    }
+    .name-trigger {
+      cursor: pointer;
+      position: relative;
+    }
+    .name-trigger::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: currentColor;
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+    .name-trigger:hover::after,
+    .name-trigger:focus-visible::after {
+      opacity: .85;
+    }
 
     footer {
       margin-top: auto;
@@ -443,12 +488,22 @@
     <!-- Frases & piadas internas -->
     <div class="row mt-4 g-4">
       <div class="col-12">
-        <div class="card-glass p-4">
-          <blockquote>
-            “Eu prometo guardar o segredo de que você é metade <strong>Tartaruga Ninja</strong>, metade sereia – mas 100% minha heroína subaquática.”
+        <div class="card-glass p-4 quotes-wrapper">
+          <blockquote class="quote-layered">
+            <span class="quote-layer quote-layer-default">
+              &ldquo;Eu <span class="tdh-keyword" style="--pop-color:#ff5ea8;">prometo</span> guardar o <span class="tdh-keyword" style="--pop-color:#fdbe34;">segredo</span> de que você é metade <span class="tdh-keyword" style="--pop-color:#66d9ff;">Tartaruga Ninja</span>, metade <span class="tdh-keyword" style="--pop-color:#7a5bff;">sereia</span> &mdash; mas 100% minha <span class="tdh-keyword" style="--pop-color:#ff8c5b;">heroína</span> subaquática.&rdquo;
+            </span>
+            <span class="quote-layer quote-layer-alt" aria-hidden="true">
+              &ldquo;Eu prometo guardar seu segredo e dizer apenas que você é minha heroína.&rdquo;
+            </span>
           </blockquote>
-          <blockquote>
-            “De um <strong>autistinha</strong> para a minha <strong>TDHzenta</strong>: você é o hiperfoco mais doce que eu poderia ter.”
+          <blockquote class="quote-layered">
+            <span class="quote-layer quote-layer-default">
+              &ldquo;De um <strong id="autistinhaTrigger" class="name-trigger tdh-keyword" tabindex="0" style="--pop-color:#00c853;">autistinha</strong> para a minha <strong id="tdhzentaTrigger" class="name-trigger tdh-keyword" tabindex="0" style="--pop-color:#ff1744;">TDHzenta</strong>: você é o <span class="tdh-keyword" style="--pop-color:#2962ff;">hiperfoco</span> mais doce que eu poderia ter.&rdquo;
+            </span>
+            <span class="quote-layer quote-layer-alt" aria-hidden="true">
+              &ldquo;De um <strong class="name-trigger alt-autistinha tdh-keyword" style="--pop-color:#00c853;">autistinha</strong> para a minha <strong class="name-trigger tdh-keyword" style="--pop-color:#ff1744;">TDHzenta</strong>: você é a pessoa mais importante para mim.&rdquo;
+            </span>
           </blockquote>
         </div>
       </div>
@@ -560,6 +615,26 @@
       setTimeout(() => { tw.textContent = phrases[pIndex]; tw.style.opacity = 1; }, 350);
     }
     setInterval(cyclePhrase, 4500);
+
+    // === TDHzenta & Autistinha interactions ===
+    const quotesWrapper = document.querySelector('.quotes-wrapper');
+    const tdhzentaTrigger = document.getElementById('tdhzentaTrigger');
+    const autistinhaTrigger = document.getElementById('autistinhaTrigger');
+    const keyedWords = document.querySelectorAll('.tdh-keyword');
+
+    const highlightWords = (state) => keyedWords.forEach(word => word.classList.toggle('active', state));
+    if (tdhzentaTrigger) {
+      ['mouseenter', 'focus'].forEach(evt => tdhzentaTrigger.addEventListener(evt, () => highlightWords(true)));
+      ['mouseleave', 'blur'].forEach(evt => tdhzentaTrigger.addEventListener(evt, () => highlightWords(false)));
+    }
+
+    const toggleAutistinhaMode = (state) => {
+      if (quotesWrapper) { quotesWrapper.classList.toggle('autistinha-mode', state); }
+    };
+    if (autistinhaTrigger) {
+      ['mouseenter', 'focus'].forEach(evt => autistinhaTrigger.addEventListener(evt, () => toggleAutistinhaMode(true)));
+      ['mouseleave', 'blur'].forEach(evt => autistinhaTrigger.addEventListener(evt, () => toggleAutistinhaMode(false)));
+    }
 
     // === Theme toggle ===
     const root = document.documentElement;
