@@ -28,6 +28,8 @@
       --glass-dark: rgba(255, 255, 255, 0.08);
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
       --radius-2xl: 1.25rem;
+      --beat-scale: 1;
+      --beat-glow: 0.35;
     }
 
     /* Theme support */
@@ -142,24 +144,68 @@
       z-index: 1;
     }
 
-    /* Floating hearts (optimized) */
+    /* Floating hearts (glossy) */
     @keyframes float {
-      0%   { transform: translateY(0) scale(1) rotate(45deg); opacity: .9; }
-      50%  { transform: translateY(-55vh) scale(.9) rotate(45deg); opacity: .6; }
-      100% { transform: translateY(-110vh) scale(1) rotate(45deg); opacity: 0; }
+      0% {
+        transform: translate3d(0, 0, 0) scale(calc(var(--size, 1) * var(--beat-scale, 1))) rotate(45deg);
+        opacity: .95;
+      }
+      60% {
+        transform: translate3d(var(--drift, 0px), -60vh, 0) scale(calc((var(--size, 1) + .08) * var(--beat-scale, 1))) rotate(45deg);
+        opacity: .75;
+      }
+      100% {
+        transform: translate3d(calc(var(--drift, 0px) * 1.4), -115vh, 0) scale(calc((var(--size, 1) + .15) * var(--beat-scale, 1))) rotate(45deg);
+        opacity: 0;
+      }
+    }
+    @keyframes shimmer {
+      0%, 100% {
+        opacity: .95;
+        filter:
+          drop-shadow(0 8px 18px rgba(0,0,0,.18))
+          drop-shadow(0 0 calc(28px * (var(--glow, .3) + var(--beat-glow, 0.35))) rgba(255,77,109,.45))
+          saturate(1);
+      }
+      50% {
+        opacity: .75;
+        filter:
+          drop-shadow(0 10px 20px rgba(0,0,0,.12))
+          drop-shadow(0 0 calc(34px * (var(--glow, .3) + var(--beat-glow, 0.35))) rgba(255,77,109,.65))
+          saturate(1.35);
+      }
     }
     .heart {
-      position: fixed; bottom: -40px; width: 18px; height: 18px;
-      background: var(--accent); transform: rotate(45deg);
-      animation: float linear forwards; z-index: 0; will-change: transform, opacity;
-      filter: drop-shadow(0 6px 10px rgba(0,0,0,.15));
+      position: fixed;
+      bottom: -50px;
+      left: 50%;
+      width: calc(18px * var(--size, 1));
+      height: calc(18px * var(--size, 1));
+      background:
+        linear-gradient(135deg, hsla(var(--hue, 350), 90%, 70%, 1), hsla(var(--hue, 350), 80%, 55%, .9));
+      transform: rotate(45deg);
+      border-radius: 4px;
+      animation: float var(--duration, 16s) linear forwards, shimmer 3.2s ease-in-out infinite;
+      will-change: transform, opacity, filter;
+      mix-blend-mode: screen;
       pointer-events: none;
+      z-index: 0;
+      box-shadow:
+        0 8px 16px rgba(0,0,0,.08),
+        0 0 calc(26px * (var(--glow, .3) + var(--beat-glow, 0.35))) rgba(255, 77, 109, .45);
     }
     .heart::before, .heart::after {
-      content: ""; position: absolute; width: 18px; height: 18px; background: var(--accent); border-radius: 50%;
+      content: "";
+      position: absolute;
+      width: calc(18px * var(--size, 1));
+      height: calc(18px * var(--size, 1));
+      background:
+        radial-gradient(circle at 35% 35%, rgba(255,255,255,.85), rgba(255,255,255,0) 55%),
+        linear-gradient(135deg, hsla(var(--hue, 350), 90%, 70%, 1), hsla(var(--hue, 350), 80%, 55%, .85));
+      border-radius: 50%;
     }
-    .heart::before { top: -9px; left: 0; }
-    .heart::after  { left: -9px; top: 0; }
+    .heart::before { top: calc(-9px * var(--size, 1)); left: 0; }
+    .heart::after  { left: calc(-9px * var(--size, 1)); top: 0; }
 
     @media (min-width: 992px) {
       .carousel-item img, .carousel-item video { max-height: min(78vh, 780px); }
@@ -167,7 +213,7 @@
 
     /* Reduce motion */
     @media (prefers-reduced-motion: reduce) {
-      .heart { animation: none; }
+      .heart { animation: none !important; }
       .sparkles { display: none; }
     }
 
@@ -176,6 +222,8 @@
     .btn-heart { background: var(--accent); color: #fff; border: none; }
     .btn-outline { border: 1px solid rgba(0,0,0,.1); }
     html[data-theme="dark"] .btn-outline { border-color: rgba(255,255,255,.2); color: #fff; }
+    .music-control { gap: .25rem; }
+    .volume-slider { width: 140px; }
   </style>
 </head>
 
@@ -187,9 +235,12 @@
       <button id="themeToggle" class="btn btn-sm btn-outline rounded-pill px-3" aria-label="Alternar tema">
         🌙 Tema
       </button>
-      <button id="songBtn" class="btn btn-sm btn-heart rounded-pill px-3" aria-label="Tocar nossa música">
-        ♫ Nossa música
-      </button>
+      <div class="music-control d-flex flex-column align-items-end">
+        <button id="songBtn" class="btn btn-sm btn-heart rounded-pill px-3" aria-label="Tocar nossa música">
+          ♫ Nossa música
+        </button>
+        <input type="range" min="0" max="100" value="100" id="volumeSlider" class="form-range volume-slider d-none" aria-label="Volume da nossa música" />
+      </div>
       <button id="shareBtn" class="btn btn-sm btn-outline rounded-pill px-3" aria-label="Compartilhar página">
         🔗 Compartilhar
       </button>
@@ -202,7 +253,7 @@
       <span class="num" id="years">00</span> anos,
       <span class="num" id="days">00</span> dias,
       <span class="num" id="hours">00</span>:<span class="num" id="minutes">00</span>:<span class="num" id="seconds">00</span>
-      <div class="tiny mt-1">Total: <span id="totalDays">0</span> dias juntos • Próximo aniversário: <span id="nextAnniv">—</span></div>
+      <div class="tiny mt-1">Total: <span id="totalDays">0</span> dias juntos &middot; Próximo aniversário: <span id="nextAnniv">—</span></div>
     </div>
   </header>
 
@@ -423,17 +474,22 @@
   <!-- Floating hearts (generated) -->
   <script>
     const MAX_HEARTS = 18;
+    const rand = (min, max) => Math.random() * (max - min) + min;
     const spawnHeart = () => {
-      const h = document.createElement('div');
-      h.className = 'heart';
-      const duration = 6 + Math.random() * 7; // 6–13s
-      const size = 14 + Math.random() * 12;  // 14–26px
-      h.style.left = Math.random() * 100 + 'vw';
-      h.style.animationDuration = duration + 's';
-      h.style.width = size + 'px';
-      h.style.height = size + 'px';
-      document.body.appendChild(h);
-      setTimeout(() => h.remove(), duration * 1000);
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      const duration = rand(9, 17);
+      const size = rand(0.7, 1.4);
+      const drift = (Math.random() > 0.5 ? 1 : -1) * rand(12, 36);
+      const hue = rand(330, 360);
+      heart.style.left = rand(5, 95) + 'vw';
+      heart.style.setProperty('--duration', duration.toFixed(2) + 's');
+      heart.style.setProperty('--size', size.toFixed(2));
+      heart.style.setProperty('--drift', drift.toFixed(2) + 'px');
+      heart.style.setProperty('--glow', rand(0.25, 0.6).toFixed(2));
+      heart.style.setProperty('--hue', hue.toFixed(0));
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
     };
     // Initial batch
     for (let i = 0; i < MAX_HEARTS; i++) setTimeout(spawnHeart, i * 350);
@@ -476,6 +532,7 @@
       const nextAnnivYear = years + 1;
       const nextAnniv = start.add(nextAnnivYear, 'year');
       const daysToNext = nextAnniv.diff(now, 'day');
+      const nextAnnivLabel = `${nextAnniv.format('DD/MM/YYYY')} (${daysToNext} ${daysToNext === 1 ? 'dia' : 'dias'})`;
 
       document.getElementById('years').textContent = pad(years);
       document.getElementById('days').textContent = pad(days);
@@ -483,7 +540,7 @@
       document.getElementById('minutes').textContent = pad(minutes);
       document.getElementById('seconds').textContent = pad(seconds);
       document.getElementById('totalDays').textContent = totalDays.toLocaleString('pt-BR');
-      document.getElementById('nextAnniv').textContent = daysToNext + ' dias';
+      document.getElementById('nextAnniv').textContent = nextAnnivLabel;
     }
     updateCounter();
     setInterval(updateCounter, 1000);
@@ -563,11 +620,30 @@
     audio.preload = 'none';
     let playing = false;
     const songBtn = document.getElementById('songBtn');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const toggleVolumeSlider = (show) => volumeSlider.classList.toggle('d-none', !show);
+    audio.volume = volumeSlider.value / 100;
+    volumeSlider.addEventListener('input', () => { audio.volume = volumeSlider.value / 100; });
+
     songBtn.addEventListener('click', async () => {
       try {
-        if (!playing) { await audio.play(); songBtn.textContent = '⏸️ Pausar'; playing = true; }
-        else { audio.pause(); songBtn.textContent = '♫ Nossa música'; playing = false; }
+        if (!playing) {
+          await audio.play();
+          songBtn.textContent = '⏸️ Pausar';
+          playing = true;
+          toggleVolumeSlider(true);
+        } else {
+          audio.pause();
+          songBtn.textContent = '♫ Nossa música';
+          playing = false;
+          toggleVolumeSlider(false);
+        }
       } catch (e) { alert('Toque para permitir áudio e tente novamente.'); }
+    });
+    audio.addEventListener('ended', () => {
+      playing = false;
+      songBtn.textContent = '♫ Nossa música';
+      toggleVolumeSlider(false);
     });
   </script>
 </body>
