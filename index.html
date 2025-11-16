@@ -176,6 +176,8 @@
     .btn-heart { background: var(--accent); color: #fff; border: none; }
     .btn-outline { border: 1px solid rgba(0,0,0,.1); }
     html[data-theme="dark"] .btn-outline { border-color: rgba(255,255,255,.2); color: #fff; }
+    .music-control { gap: .25rem; }
+    .volume-slider { width: 140px; }
   </style>
 </head>
 
@@ -187,9 +189,12 @@
       <button id="themeToggle" class="btn btn-sm btn-outline rounded-pill px-3" aria-label="Alternar tema">
         🌙 Tema
       </button>
-      <button id="songBtn" class="btn btn-sm btn-heart rounded-pill px-3" aria-label="Tocar nossa música">
-        ♫ Nossa música
-      </button>
+      <div class="music-control d-flex flex-column align-items-end">
+        <button id="songBtn" class="btn btn-sm btn-heart rounded-pill px-3" aria-label="Tocar nossa música">
+          ♫ Nossa música
+        </button>
+        <input type="range" min="0" max="100" value="100" id="volumeSlider" class="form-range volume-slider d-none" aria-label="Volume da nossa música" />
+      </div>
       <button id="shareBtn" class="btn btn-sm btn-outline rounded-pill px-3" aria-label="Compartilhar página">
         🔗 Compartilhar
       </button>
@@ -563,11 +568,30 @@
     audio.preload = 'none';
     let playing = false;
     const songBtn = document.getElementById('songBtn');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const toggleVolumeSlider = (show) => volumeSlider.classList.toggle('d-none', !show);
+    audio.volume = volumeSlider.value / 100;
+    volumeSlider.addEventListener('input', () => { audio.volume = volumeSlider.value / 100; });
+
     songBtn.addEventListener('click', async () => {
       try {
-        if (!playing) { await audio.play(); songBtn.textContent = '⏸️ Pausar'; playing = true; }
-        else { audio.pause(); songBtn.textContent = '♫ Nossa música'; playing = false; }
+        if (!playing) {
+          await audio.play();
+          songBtn.textContent = '⏸️ Pausar';
+          playing = true;
+          toggleVolumeSlider(true);
+        } else {
+          audio.pause();
+          songBtn.textContent = '♫ Nossa música';
+          playing = false;
+          toggleVolumeSlider(false);
+        }
       } catch (e) { alert('Toque para permitir áudio e tente novamente.'); }
+    });
+    audio.addEventListener('ended', () => {
+      playing = false;
+      songBtn.textContent = '♫ Nossa música';
+      toggleVolumeSlider(false);
     });
   </script>
 </body>
