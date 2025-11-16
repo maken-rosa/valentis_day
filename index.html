@@ -239,6 +239,9 @@
         0 8px 16px rgba(0,0,0,.08),
         0 0 calc(26px * (var(--glow, .3) + var(--beat-glow, 0.35))) rgba(255, 77, 109, .45);
     }
+    html[data-theme="light"] .heart {
+      mix-blend-mode: normal;
+    }
     .heart::before, .heart::after {
       content: "";
       position: absolute;
