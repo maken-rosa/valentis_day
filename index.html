@@ -30,6 +30,7 @@
       --radius-2xl: 1.25rem;
       --beat-scale: 1;
       --beat-glow: 0.35;
+      --carousel-media-height: clamp(280px, 65vh, 620px);
     }
 
     /* Theme support */
@@ -118,19 +119,32 @@
 
     .carousel-item img,
     .carousel-item video {
-      width: 100%;
       max-height: min(72vh, 680px);
-      object-fit: cover;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
     }
 
     .carousel {
       position: relative;
-      padding-bottom: 3.5rem;
+      padding-bottom: 4rem;
       overflow: visible;
     }
     .carousel-inner {
       width: calc(100% - 6rem);
       margin: 0 auto;
+      min-height: var(--carousel-media-height);
+    }
+    .carousel-item {
+      width: 100%;
+      min-height: var(--carousel-media-height);
+    }
+    .carousel-item.active,
+    .carousel-item-next,
+    .carousel-item-prev {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
     }
     .carousel-control-prev,
     .carousel-control-next {
@@ -148,7 +162,7 @@
     .carousel-control-prev { left: 0; }
     .carousel-control-next { right: 0; }
     .carousel-indicators {
-      bottom: .4rem;
+      bottom: .5rem;
       margin: 0;
       padding: 0 .5rem;
     }
@@ -161,7 +175,6 @@
       }
     }
     @media (max-width: 576px) {
-      .carousel { padding-bottom: 4rem; }
       .carousel-inner { width: calc(100% - 4rem); }
       .carousel-control-prev,
       .carousel-control-next {
@@ -319,6 +332,219 @@
     html[data-theme="dark"] .btn-outline { border-color: rgba(255,255,255,.2); color: #fff; }
     .music-control { gap: .25rem; }
     .volume-slider { width: 140px; }
+
+    /* View toggle & timeline */
+    .view-toggle { gap: .75rem; }
+    .view-toggle .btn {
+      border-radius: 999px;
+      padding: .4rem 1.4rem;
+      font-weight: 600;
+    }
+    .view-toggle .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    }
+
+    .timeline-track-wrapper {
+      position: relative;
+      padding: 1rem 0 2.25rem;
+    }
+    .timeline-track {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(.9rem, 1.8vw, 1.6rem);
+      padding: 0 clamp(1rem, 5vw, 4rem);
+    }
+    .timeline-track::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(255,77,109,.3), rgba(255,77,109,.55));
+    }
+    .timeline-event {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2vw, 1.75rem);
+      cursor: pointer;
+      width: 100%;
+      position: relative;
+    }
+    .timeline-event.left {
+      flex-direction: row;
+      justify-content: flex-end;
+      text-align: right;
+    }
+    .timeline-event.right {
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      text-align: left;
+    }
+    .timeline-body {
+      background: var(--glass);
+      border-radius: var(--radius-2xl);
+      padding: .9rem 1.1rem 1.35rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,.08);
+      width: min(280px, 78vw);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    html[data-theme="dark"] .timeline-body {
+      background: var(--glass-dark);
+    }
+    .timeline-event:focus-visible .timeline-body,
+    .timeline-event:hover .timeline-body {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(0,0,0,.14);
+    }
+    .timeline-marker {
+      width: clamp(90px, 12vw, 140px);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .timeline-marker::before {
+      content: "";
+      position: absolute;
+      width: 50%;
+      height: 1px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, rgba(255,77,109,.55), rgba(255,77,109,0));
+      right: 50%;
+    }
+    .timeline-marker::after {
+      content: "";
+      width: .85rem;
+      height: .85rem;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255,77,109,.18);
+    }
+    .timeline-event.right .timeline-marker::before {
+      left: 50%;
+      right: auto;
+      background: linear-gradient(270deg, rgba(255,77,109,.55), rgba(255,77,109,0));
+    }
+    .timeline-event.left .timeline-marker::before {
+      right: 50%;
+      left: auto;
+    }
+    html[data-theme="dark"] .timeline-marker::after { border-color: rgba(255,255,255,.4); }
+    .timeline-date {
+      font-weight: 700;
+      margin-bottom: .45rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+    }
+    .timeline-event.left .timeline-date { justify-content: flex-end; }
+    .timeline-cards {
+      display: flex;
+      gap: .6rem;
+      flex-wrap: nowrap;
+      justify-content: center;
+    }
+    .timeline-event.left .timeline-cards { justify-content: flex-end; }
+    .timeline-event.right .timeline-cards { justify-content: flex-start; }
+    .timeline-card {
+      width: 110px;
+      height: 140px;
+      border-radius: .85rem;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(0,0,0,.12);
+      border: 1px solid rgba(0,0,0,.05);
+      background: #fff;
+      position: relative;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    html[data-theme="dark"] .timeline-card {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.05);
+    }
+    .timeline-card img,
+    .timeline-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .timeline-card.video::after {
+      content: "▶";
+      position: absolute;
+      right: .5rem;
+      bottom: .5rem;
+      background: rgba(0,0,0,.65);
+      color: #fff;
+      font-size: .8rem;
+      border-radius: 999px;
+      padding: .15rem .5rem;
+    }
+    .timeline-cards.stacked { gap: 0; }
+    .timeline-event.right .timeline-cards.stacked .timeline-card:not(:first-child) {
+      margin-left: -26px;
+    }
+    .timeline-event.left .timeline-cards.stacked .timeline-card:not(:first-child) {
+      margin-right: -26px;
+    }
+    .timeline-cards.stacked .timeline-card[data-card-order="0"] {
+      transform: rotate(-3deg) translateY(-2px);
+      z-index: 3;
+    }
+    .timeline-cards.stacked .timeline-card[data-card-order="1"] {
+      transform: rotate(3deg);
+      z-index: 2;
+    }
+    .timeline-cards.stacked .timeline-card[data-card-order="2"] {
+      transform: rotate(-5deg) translateY(3px);
+      z-index: 1;
+    }
+
+    .timeline-modal-card {
+      border-radius: 1.1rem;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.85);
+      box-shadow: 0 18px 40px rgba(0,0,0,.15);
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+      position: relative;
+    }
+    html[data-theme="dark"] .timeline-modal-card {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.08);
+    }
+    .timeline-modal-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(0,0,0,.2); }
+    .timeline-modal-card img,
+    .timeline-modal-card video {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .timeline-modal-card .info {
+      padding: .75rem 1rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      font-size: .9rem;
+    }
+    .badge-video {
+      background: rgba(0,0,0,.75);
+      color: #fff;
+      border-radius: 999px;
+      padding: .15rem .65rem;
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
   </style>
 </head>
 
@@ -353,88 +579,20 @@
   </header>
 
   <main class="container mt-4 mt-lg-5 position-relative" style="z-index:1;">
-    <div class="row g-4 g-lg-5 align-items-stretch">
+    <div class="d-flex justify-content-center view-toggle mb-4">
+      <button class="btn btn-outline active" id="viewCarouselBtn" data-view-mode="carousel">Modo Carrossel</button>
+      <button class="btn btn-outline" id="viewTimelineBtn" data-view-mode="timeline">Modo Timeline</button>
+    </div>
+
+    <div id="galleryView" class="view-mode">
+      <div class="row g-4 g-lg-5 align-items-stretch">
       <!-- =====================  FOTOS  ===================== -->
       <section id="fotos" class="col-12 col-lg-6">
         <div class="card-glass p-3 p-md-4 h-100">
           <h2 class="text-center section-title mb-3">Nossas Fotos</h2>
           <div id="photoCarousel" class="carousel slide" data-bs-interval="6000">
             <div class="carousel-indicators"></div>
-            <div class="carousel-inner rounded-4">
-              <!-- Slides de fotos (clique abre em tela cheia) -->
-              <div class="carousel-item active">
-                <img src="./media/pics/IMG_0378.jpg" class="d-block w-100 rounded-4" alt="Foto 1" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20240221-WA0065.jpg" class="d-block w-100 rounded-4" alt="Foto 2" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20240705-WA0031.jpg" class="d-block w-100 rounded-4" alt="Foto 3" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20250215-WA0078.jpg" class="d-block w-100 rounded-4" alt="Foto 4" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG_0412.jpg" class="d-block w-100 rounded-4" alt="Foto 5" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20240410-WA0000.jpg" class="d-block w-100 rounded-4" alt="Foto 6" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20240705-WA0034.jpg" class="d-block w-100 rounded-4" alt="Foto 7" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20250215-WA0084.jpg" class="d-block w-100 rounded-4" alt="Foto 8" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20230805-WA0012.jpg" class="d-block w-100 rounded-4" alt="Foto 9" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20240411-WA0144.jpg" class="d-block w-100 rounded-4" alt="Foto 10" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20241208-WA0046.jpg" class="d-block w-100 rounded-4" alt="Foto 11" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20250215-WA0101.jpg" class="d-block w-100 rounded-4" alt="Foto 12" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20230805-WA0017.jpg" class="d-block w-100 rounded-4" alt="Foto 13" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG_20240630_144429_1.jpg" class="d-block w-100 rounded-4" alt="Foto 14" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20241208-WA0055.jpg" class="d-block w-100 rounded-4" alt="Foto 15" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20250215-WA0105.jpg" class="d-block w-100 rounded-4" alt="Foto 16" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20231108-WA0013.jpg" class="d-block w-100 rounded-4" alt="Foto 17" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20240705-WA0003.jpg" class="d-block w-100 rounded-4" alt="Foto 18" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20250211-WA0002.jpg" class="d-block w-100 rounded-4" alt="Foto 19" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG_4623.jpg" class="d-block w-100 rounded-4" alt="Foto 20" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20231203-WA0019.jpg" class="d-block w-100 rounded-4" alt="Foto 21" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20240705-WA0011.jpg" class="d-block w-100 rounded-4" alt="Foto 22" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG-20250215-WA0060.jpg" class="d-block w-100 rounded-4" alt="Foto 23" loading="lazy" data-enlarge>
-              </div>
-              <div class="carousel-item">
-                <img src="./media/pics/IMG_7014.jpg" class="d-block w-100 rounded-4" alt="Foto 24" loading="lazy" data-enlarge>
-              </div>
-            </div>
+            <div class="carousel-inner rounded-4"></div>
             <button class="carousel-control-prev" type="button" data-bs-target="#photoCarousel" data-bs-slide="prev" aria-label="Foto anterior">
               <span class="carousel-control-prev-icon" aria-hidden="true"></span>
             </button>
@@ -451,79 +609,7 @@
           <h2 class="text-center section-title mb-3">Nossos Vídeos</h2>
           <div id="videoCarousel" class="carousel slide" data-bs-interval="7000">
             <div class="carousel-indicators"></div>
-            <div class="carousel-inner rounded-4">
-              <!-- Slides de vídeos -->
-              <div class="carousel-item active">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/20230708_162521.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="carousel-item">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/20230805_153359.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="carousel-item">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/20230805_160318.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="carousel-item">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/IMG_4636.MOV" type="video/mp4" />
-                </video>
-              </div>
-              <div class="carousel-item">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/IMG_6953.MOV" type="video/mp4" />
-                </video>
-              </div>
-              <div class="carousel-item">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/VID-20230819-WA0115.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="carousel-item">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/VID-20231203-WA0080.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="carousel-item">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/VID-20240705-WA0026.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="carousel-item">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/VID-20240705-WA0027.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="carousel-item">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/VID-20240705-WA0032.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="carousel-item">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/VID-20240705-WA0039.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="carousel-item">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/VID-20240818-WA0000.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="carousel-item">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/VID_20241019_210840.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="carousel-item">
-                <video class="d-block w-100 rounded-4" controls playsinline preload="metadata">
-                  <source src="./media/vids/VID-20250215-WA0058.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
+            <div class="carousel-inner rounded-4"></div>
             <button class="carousel-control-prev" type="button" data-bs-target="#videoCarousel" data-bs-slide="prev" aria-label="Vídeo anterior">
               <span class="carousel-control-prev-icon" aria-hidden="true"></span>
             </button>
@@ -533,6 +619,17 @@
           </div>
         </div>
       </section>
+      </div>
+    </div>
+
+    <div id="timelineView" class="view-mode d-none mt-4">
+      <div class="card-glass p-3 p-md-4">
+        <h2 class="text-center section-title mb-2">Linha do Tempo</h2>
+        <p class="tiny text-center mb-4">Toque em um pacote de memórias para abrir todos os registros daquele dia.</p>
+        <div class="timeline-track-wrapper">
+          <div class="timeline-track" id="timelineTrack"></div>
+        </div>
+      </div>
     </div>
 
     <!-- Frases & piadas internas -->
@@ -572,6 +669,37 @@
           <img id="lightboxImg" class="lightbox-img" alt="Foto ampliada" />
         </div>
         <button type="button" class="btn btn-light position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Fechar">Fechar ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline modal -->
+  <div class="modal fade" id="timelineModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content card-glass">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="timelineModalTitle">Memórias</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="timelineModalGallery" class="row g-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video fullscreen modal -->
+  <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+      <div class="modal-content bg-black">
+        <div class="modal-header border-0">
+          <button type="button" class="btn btn-light ms-auto" data-bs-dismiss="modal" aria-label="Fechar vídeo">Fechar ✨</button>
+        </div>
+        <div class="modal-body p-0">
+          <video id="videoModalPlayer" class="w-100" controls playsinline>
+            <source id="videoModalSource" src="" type="video/mp4" />
+          </video>
+        </div>
       </div>
     </div>
   </div>
@@ -654,7 +782,7 @@
     const phrases = [
       'Você é meu melhor capítulo. ✨',
       'Eu te amo hoje, amanhã e sempre. 💞',
-      'Obrigada por ser meu lugar favorito. 🏡',
+      'Obrigado por ser meu lugar favorito. 🏡',
       'Nós dois: meu plano perfeito. ♾️'
     ];
     let pIndex = 0;
@@ -696,9 +824,96 @@
       setTheme(next);
     });
 
-    // === Build carousel indicators dynamically ===
+    // === Galeria dinâmica (fotos & vídeos) ===
+    const lbModal = new bootstrap.Modal('#lightboxModal');
+    const lbImg = document.getElementById('lightboxImg');
+    const timelineModalEl = document.getElementById('timelineModal');
+    const timelineModal = timelineModalEl ? new bootstrap.Modal(timelineModalEl) : null;
+    const timelineModalGallery = document.getElementById('timelineModalGallery');
+    const timelineModalTitle = document.getElementById('timelineModalTitle');
+    const timelineTrack = document.getElementById('timelineTrack');
+    const videoModalEl = document.getElementById('videoModal');
+    const videoModal = videoModalEl ? new bootstrap.Modal(videoModalEl) : null;
+    const videoModalPlayer = document.getElementById('videoModalPlayer');
+    const videoModalSource = document.getElementById('videoModalSource');
+    if (videoModalEl) {
+      videoModalEl.addEventListener('hidden.bs.modal', () => {
+        if (videoModalPlayer) { videoModalPlayer.pause(); }
+      });
+    }
+
+    const photoSlides = [
+      { src: './media/pics/2023-10-21/2023-10-21_photo-01.jpg', alt: 'Foto 1' },
+      { src: './media/pics/2024-02-21/2024-02-21_photo-01.jpg', alt: 'Foto 2' },
+      { src: './media/pics/2024-06-30/2024-06-30_photo-04.jpg', alt: 'Foto 3' },
+      { src: './media/pics/2025-02-15/2025-02-15_photo-02.jpg', alt: 'Foto 4' },
+      { src: './media/pics/2023-10-21/2023-10-21_photo-02.jpg', alt: 'Foto 5' },
+      { src: './media/pics/2024-04-10/2024-04-10_photo-01.jpg', alt: 'Foto 6' },
+      { src: './media/pics/2024-06-30/2024-06-30_photo-05.jpg', alt: 'Foto 7' },
+      { src: './media/pics/2025-02-15/2025-02-15_photo-03.jpg', alt: 'Foto 8' },
+      { src: './media/pics/2023-08-05/2023-08-05_photo-01.jpg', alt: 'Foto 9' },
+      { src: './media/pics/2024-04-11/2024-04-11_photo-01.jpg', alt: 'Foto 10' },
+      { src: './media/pics/2024-12-08/2024-12-08_photo-01.jpg', alt: 'Foto 11' },
+      { src: './media/pics/2025-02-15/2025-02-15_photo-04.jpg', alt: 'Foto 12' },
+      { src: './media/pics/2023-08-05/2023-08-05_photo-02.jpg', alt: 'Foto 13' },
+      { src: './media/pics/2024-06-30/2024-06-30_photo-01.jpg', alt: 'Foto 14' },
+      { src: './media/pics/2024-12-08/2024-12-08_photo-02.jpg', alt: 'Foto 15' },
+      { src: './media/pics/2025-02-15/2025-02-15_photo-05.jpg', alt: 'Foto 16' },
+      { src: './media/pics/2023-11-08/2023-11-08_photo-01.jpg', alt: 'Foto 17' },
+      { src: './media/pics/2024-06-30/2024-06-30_photo-02.jpg', alt: 'Foto 18' },
+      { src: './media/pics/2025-02-11/2025-02-11_photo-01.jpg', alt: 'Foto 19' },
+      { src: './media/pics/2023-06-24/2023-06-24_photo-01.jpg', alt: 'Foto 20' },
+      { src: './media/pics/2023-12-03/2023-12-03_photo-01.jpg', alt: 'Foto 21' },
+      { src: './media/pics/2024-06-30/2024-06-30_photo-03.jpg', alt: 'Foto 22' },
+      { src: './media/pics/2025-02-15/2025-02-15_photo-01.jpg', alt: 'Foto 23' },
+      { src: './media/pics/2023-07-19/2023-07-19_photo-01.jpg', alt: 'Foto 24' }
+    ];
+
+    const videoSlides = [
+      { src: './media/vids/2023-07-08/2023-07-08_clip-01.mp4', type: 'video/mp4' },
+      { src: './media/vids/2023-08-05/2023-08-05_clip-01.mp4', type: 'video/mp4' },
+      { src: './media/vids/2023-08-05/2023-08-05_clip-02.mp4', type: 'video/mp4' },
+      { src: './media/vids/2023-06-24/2023-06-24_clip-01.MOV', type: 'video/mp4' },
+      { src: './media/vids/2023-07-19/2023-07-19_clip-01.MOV', type: 'video/mp4' },
+      { src: './media/vids/2023-08-19/2023-08-19_clip-01.mp4', type: 'video/mp4' },
+      { src: './media/vids/2023-12-03/2023-12-03_clip-01.mp4', type: 'video/mp4' },
+      { src: './media/vids/2024-07-05/2024-07-05_clip-01.mp4', type: 'video/mp4' },
+      { src: './media/vids/2024-07-05/2024-07-05_clip-02.mp4', type: 'video/mp4' },
+      { src: './media/vids/2024-07-05/2024-07-05_clip-03.mp4', type: 'video/mp4' },
+      { src: './media/vids/2024-07-05/2024-07-05_clip-04.mp4', type: 'video/mp4' },
+      { src: './media/vids/2024-08-18/2024-08-18_clip-01.mp4', type: 'video/mp4' },
+      { src: './media/vids/2024-10-19/2024-10-19_clip-01.mp4', type: 'video/mp4' },
+      { src: './media/vids/2025-02-15/2025-02-15_clip-01.mp4', type: 'video/mp4' }
+    ];
+
+    const openPhotoLightbox = (src, alt = 'Foto ampliada') => {
+      if (!lbImg) { return; }
+      lbImg.src = src;
+      lbImg.alt = alt;
+      lbModal.show();
+    };
+
+    const openVideoLightbox = (src, type = 'video/mp4') => {
+      if (!videoModal || !videoModalPlayer || !videoModalSource) { return; }
+      videoModalPlayer.pause();
+      videoModalSource.src = src;
+      videoModalSource.type = type;
+      videoModalPlayer.load();
+      videoModal.show();
+    };
+
+    const extractDateFromPath = (src) => {
+      const match = src.match(/(\d{4}-\d{2}-\d{2})/);
+      return match ? match[1] : null;
+    };
+    const formatDateLabel = (dateStr) => {
+      const date = new Date(`${dateStr}T00:00:00`);
+      return date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+    };
+
     function buildIndicators(id){
       const carousel = document.getElementById(id);
+      if (!carousel) { return; }
       const inner = carousel.querySelector('.carousel-inner');
       const indicators = carousel.querySelector('.carousel-indicators');
       indicators.innerHTML = '';
@@ -712,21 +927,239 @@
         indicators.appendChild(btn);
       });
     }
-    buildIndicators('photoCarousel');
-    buildIndicators('videoCarousel');
 
-    // === Lightbox for photos ===
-    const lbModal = new bootstrap.Modal('#lightboxModal');
-    const lbImg = document.getElementById('lightboxImg');
-    document.querySelectorAll('[data-enlarge]').forEach(img => {
-      img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt || 'Foto ampliada'; lbModal.show(); });
-    });
+    const viewButtons = document.querySelectorAll('[data-view-mode]');
+    const viewContainers = {
+      carousel: document.getElementById('galleryView'),
+      timeline: document.getElementById('timelineView')
+    };
+    function setViewMode(mode){
+      Object.entries(viewContainers).forEach(([key, el]) => {
+        if (!el) { return; }
+        el.classList.toggle('d-none', key !== mode);
+      });
+      viewButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.viewMode === mode));
+      if (mode === 'timeline') {
+        document.querySelectorAll('#videoCarousel video').forEach(v => v.pause());
+      }
+    }
+    viewButtons.forEach(btn => btn.addEventListener('click', () => setViewMode(btn.dataset.viewMode)));
 
-    // === Pause other videos when one plays ===
-    const videos = document.querySelectorAll('video');
-    videos.forEach(v => v.addEventListener('play', () => {
-      videos.forEach(o => { if (o !== v) { o.pause(); } });
-    }));
+    function populateCarousel(id, slides, renderContent){
+      const carousel = document.getElementById(id);
+      if (!carousel) { return; }
+      const inner = carousel.querySelector('.carousel-inner');
+      inner.innerHTML = '';
+      slides.forEach((slide, idx) => {
+        const item = document.createElement('div');
+        item.className = 'carousel-item';
+        if (idx === 0) { item.classList.add('active'); }
+        item.appendChild(renderContent(slide, idx));
+        inner.appendChild(item);
+      });
+      buildIndicators(id);
+    }
+
+    const renderPhotoSlide = (slide, idx) => {
+      const img = document.createElement('img');
+      img.src = slide.src;
+      img.alt = slide.alt || `Foto ${idx + 1}`;
+      img.loading = 'lazy';
+      img.className = 'd-block w-100 rounded-4';
+      img.setAttribute('data-enlarge', '');
+      return img;
+    };
+
+    const renderVideoSlide = (slide) => {
+      const video = document.createElement('video');
+      video.className = 'd-block w-100 rounded-4';
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      const source = document.createElement('source');
+      source.src = slide.src;
+      source.type = slide.type;
+      video.appendChild(source);
+      return video;
+    };
+
+    populateCarousel('photoCarousel', photoSlides, renderPhotoSlide);
+    populateCarousel('videoCarousel', videoSlides, renderVideoSlide);
+
+    function buildTimelineEvents(){
+      const grouped = new Map();
+      const addMedia = (slide, kind, idx) => {
+        const dateKey = extractDateFromPath(slide.src);
+        if (!dateKey) { return; }
+        if (!grouped.has(dateKey)) { grouped.set(dateKey, []); }
+        grouped.get(dateKey).push({
+          src: slide.src,
+          alt: slide.alt || `${kind === 'photo' ? 'Foto' : 'Vídeo'} ${idx + 1}`,
+          type: slide.type,
+          kind,
+          date: dateKey
+        });
+      };
+      photoSlides.forEach((slide, idx) => addMedia(slide, 'photo', idx));
+      videoSlides.forEach((slide, idx) => addMedia(slide, 'video', idx));
+      return [...grouped.entries()]
+        .sort((a, b) => new Date(a[0]) - new Date(b[0]))
+        .map(([date, items]) => ({
+          date,
+          label: formatDateLabel(date),
+          items,
+          preview: items.slice(0, 3)
+        }));
+    }
+
+    function createTimelinePreview(media, cardOrder){
+      const card = document.createElement('div');
+      card.className = 'timeline-card' + (media.kind === 'video' ? ' video' : '');
+      if (typeof cardOrder === 'number') {
+        card.dataset.cardOrder = String(cardOrder);
+      }
+      if (media.kind === 'video') {
+        const video = document.createElement('video');
+        video.muted = true;
+        video.preload = 'metadata';
+        video.playsInline = true;
+        const source = document.createElement('source');
+        source.src = media.src;
+        source.type = media.type || 'video/mp4';
+        video.appendChild(source);
+        card.appendChild(video);
+      } else {
+        const img = document.createElement('img');
+        img.src = media.src;
+        img.alt = media.alt || 'Foto';
+        img.loading = 'lazy';
+        card.appendChild(img);
+      }
+      return card;
+    }
+
+    function createTimelineModalMedia(media){
+      if (media.kind === 'video') {
+        const video = document.createElement('video');
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        const source = document.createElement('source');
+        source.src = media.src;
+        source.type = media.type || 'video/mp4';
+        video.appendChild(source);
+        return video;
+      }
+      const img = document.createElement('img');
+      img.src = media.src;
+      img.alt = media.alt || 'Foto';
+      img.loading = 'lazy';
+      return img;
+    }
+
+    function buildTimelineView(events){
+      if (!timelineTrack) { return; }
+      timelineTrack.innerHTML = '';
+      events.forEach((event, idx) => {
+        const side = idx % 2 === 0 ? 'left' : 'right';
+        const row = document.createElement('div');
+        row.className = `timeline-event ${side}`;
+        row.setAttribute('role', 'button');
+        row.tabIndex = 0;
+        row.setAttribute('aria-label', `Abrir memórias de ${event.label}`);
+
+        const body = document.createElement('div');
+        body.className = 'timeline-body';
+
+        const dateEl = document.createElement('div');
+        dateEl.className = 'timeline-date';
+        dateEl.textContent = event.label;
+
+        const cardsWrap = document.createElement('div');
+        cardsWrap.className = 'timeline-cards';
+        const stacked = event.preview.length > 1;
+        event.preview.forEach((media, previewIdx) => {
+          const card = createTimelinePreview(media, stacked ? previewIdx : null);
+          cardsWrap.appendChild(card);
+        });
+        if (stacked) {
+          cardsWrap.classList.add('stacked');
+        }
+
+        body.appendChild(dateEl);
+        body.appendChild(cardsWrap);
+
+        const marker = document.createElement('div');
+        marker.className = 'timeline-marker';
+
+        row.appendChild(body);
+        row.appendChild(marker);
+        row.addEventListener('click', () => openTimelineModal(event));
+        row.addEventListener('keydown', (evt) => {
+          if (evt.key === 'Enter' || evt.key === ' ') {
+            evt.preventDefault();
+            openTimelineModal(event);
+          }
+        });
+
+        timelineTrack.appendChild(row);
+      });
+    }
+
+    function openTimelineModal(event){
+      if (!timelineModal || !timelineModalGallery || !timelineModalTitle) { return; }
+      timelineModalTitle.textContent = `Memórias de ${event.label}`;
+      timelineModalGallery.innerHTML = '';
+      event.items.forEach((media, idx) => {
+        const col = document.createElement('div');
+        col.className = 'col-12 col-md-6';
+        const card = document.createElement('div');
+        card.className = 'timeline-modal-card';
+        card.appendChild(createTimelineModalMedia(media));
+        const info = document.createElement('div');
+        info.className = 'info';
+        const label = document.createElement('span');
+        label.textContent = media.alt || `${media.kind === 'photo' ? 'Foto' : 'Vídeo'} ${idx + 1}`;
+        info.appendChild(label);
+        if (media.kind === 'video') {
+          const badge = document.createElement('span');
+          badge.className = 'badge-video';
+          badge.textContent = 'Vídeo';
+          info.appendChild(badge);
+        }
+        card.appendChild(info);
+        card.addEventListener('click', (evt) => {
+          evt.stopPropagation();
+          if (media.kind === 'photo') {
+            openPhotoLightbox(media.src, media.alt);
+          } else {
+            openVideoLightbox(media.src, media.type);
+          }
+        });
+        col.appendChild(card);
+        timelineModalGallery.appendChild(col);
+      });
+      timelineModal.show();
+    }
+
+    const timelineEvents = buildTimelineEvents();
+    buildTimelineView(timelineEvents);
+    setViewMode('carousel');
+
+    function attachLightboxTriggers(){
+      document.querySelectorAll('[data-enlarge]').forEach(img => {
+        img.addEventListener('click', () => openPhotoLightbox(img.src, img.alt));
+      });
+    }
+    attachLightboxTriggers();
+
+    function attachVideoGuards(){
+      const videos = document.querySelectorAll('#videoCarousel video');
+      videos.forEach(v => v.addEventListener('play', () => {
+        videos.forEach(o => { if (o !== v) { o.pause(); } });
+      }));
+    }
+    attachVideoGuards();
 
     // === Share button ===
     document.getElementById('shareBtn').addEventListener('click', async () => {
