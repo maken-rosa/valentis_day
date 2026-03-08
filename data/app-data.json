@@ -1,0 +1,71 @@
+{
+  "relationshipStart": "2023-06-02T00:00:00",
+  "typewriterPhrases": [
+    "Você é meu melhor capítulo. ✨",
+    "Eu te amo hoje, amanhã e sempre. 💞",
+    "Obrigado por ser meu lugar favorito. 🏡",
+    "Nós dois: meu plano perfeito. ♾️"
+  ],
+  "photos": [
+    { "src": "./media/pics/2023-10-21/2023-10-21_photo-01.jpg", "alt": "Foto 1" },
+    { "src": "./media/pics/2024-02-21/2024-02-21_photo-01.jpg", "alt": "Foto 2" },
+    { "src": "./media/pics/2024-06-30/2024-06-30_photo-04.jpg", "alt": "Foto 3" },
+    { "src": "./media/pics/2025-02-15/2025-02-15_photo-02.jpg", "alt": "Foto 4" },
+    { "src": "./media/pics/2023-10-21/2023-10-21_photo-02.jpg", "alt": "Foto 5" },
+    { "src": "./media/pics/2024-04-10/2024-04-10_photo-01.jpg", "alt": "Foto 6" },
+    { "src": "./media/pics/2024-06-30/2024-06-30_photo-05.jpg", "alt": "Foto 7" },
+    { "src": "./media/pics/2025-02-15/2025-02-15_photo-03.jpg", "alt": "Foto 8" },
+    { "src": "./media/pics/2023-08-05/2023-08-05_photo-01.jpg", "alt": "Foto 9" },
+    { "src": "./media/pics/2024-04-11/2024-04-11_photo-01.jpg", "alt": "Foto 10" },
+    { "src": "./media/pics/2024-12-08/2024-12-08_photo-01.jpg", "alt": "Foto 11" },
+    { "src": "./media/pics/2025-02-15/2025-02-15_photo-04.jpg", "alt": "Foto 12" },
+    { "src": "./media/pics/2023-08-05/2023-08-05_photo-02.jpg", "alt": "Foto 13" },
+    { "src": "./media/pics/2024-06-30/2024-06-30_photo-01.jpg", "alt": "Foto 14" },
+    { "src": "./media/pics/2024-12-08/2024-12-08_photo-02.jpg", "alt": "Foto 15" },
+    { "src": "./media/pics/2025-02-15/2025-02-15_photo-05.jpg", "alt": "Foto 16" },
+    { "src": "./media/pics/2023-11-08/2023-11-08_photo-01.jpg", "alt": "Foto 17" },
+    { "src": "./media/pics/2024-06-30/2024-06-30_photo-02.jpg", "alt": "Foto 18" },
+    { "src": "./media/pics/2025-02-11/2025-02-11_photo-01.jpg", "alt": "Foto 19" },
+    { "src": "./media/pics/2023-06-24/2023-06-24_photo-01.jpg", "alt": "Foto 20" },
+    { "src": "./media/pics/2023-12-03/2023-12-03_photo-01.jpg", "alt": "Foto 21" },
+    { "src": "./media/pics/2024-06-30/2024-06-30_photo-03.jpg", "alt": "Foto 22" },
+    { "src": "./media/pics/2025-02-15/2025-02-15_photo-01.jpg", "alt": "Foto 23" },
+    { "src": "./media/pics/2023-07-19/2023-07-19_photo-01.jpg", "alt": "Foto 24" }
+  ],
+  "videos": [
+    { "src": "./media/vids/2023-07-08/2023-07-08_clip-01.mp4", "type": "video/mp4" },
+    { "src": "./media/vids/2023-08-05/2023-08-05_clip-01.mp4", "type": "video/mp4" },
+    { "src": "./media/vids/2023-08-05/2023-08-05_clip-02.mp4", "type": "video/mp4" },
+    { "src": "./media/vids/2023-06-24/2023-06-24_clip-01.MOV", "type": "video/mp4" },
+    { "src": "./media/vids/2023-07-19/2023-07-19_clip-01.MOV", "type": "video/mp4" },
+    { "src": "./media/vids/2023-08-19/2023-08-19_clip-01.mp4", "type": "video/mp4" },
+    { "src": "./media/vids/2023-12-03/2023-12-03_clip-01.mp4", "type": "video/mp4" },
+    { "src": "./media/vids/2024-07-05/2024-07-05_clip-01.mp4", "type": "video/mp4" },
+    { "src": "./media/vids/2024-07-05/2024-07-05_clip-02.mp4", "type": "video/mp4" },
+    { "src": "./media/vids/2024-07-05/2024-07-05_clip-03.mp4", "type": "video/mp4" },
+    { "src": "./media/vids/2024-07-05/2024-07-05_clip-04.mp4", "type": "video/mp4" },
+    { "src": "./media/vids/2024-08-18/2024-08-18_clip-01.mp4", "type": "video/mp4" },
+    { "src": "./media/vids/2024-10-19/2024-10-19_clip-01.mp4", "type": "video/mp4" },
+    { "src": "./media/vids/2025-02-15/2025-02-15_clip-01.mp4", "type": "video/mp4" }
+  ],
+  "timeCapsules": [
+    {
+      "id": "capsule-1",
+      "title": "Primeira Cápsula",
+      "unlockDate": "2025-06-12",
+      "message": "Se você abriu isso, significa que nosso amor só ficou mais forte. Obrigado por cada detalhe."
+    },
+    {
+      "id": "capsule-2",
+      "title": "Para o próximo Dia dos Namorados",
+      "unlockDate": "2026-06-12",
+      "message": "Espero que a gente releia isso rindo juntos e planejando mais memórias incríveis."
+    },
+    {
+      "id": "capsule-3",
+      "title": "Carta para 2027",
+      "unlockDate": "2027-06-12",
+      "message": "Independentemente de onde estivermos, quero sempre continuar escolhendo você."
+    }
+  ]
+}

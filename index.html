@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,7 +9,8 @@
   <!-- Performance & fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Sacramento&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Sacramento&display=swap"
+    rel="stylesheet" />
 
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -37,8 +39,9 @@
     html[data-theme="dark"] body {
       color: var(--text-dark);
       background: radial-gradient(1200px 600px at 10% 0%, var(--bg-end-dark), transparent),
-                  radial-gradient(1000px 600px at 100% 100%, #23151b, #151216);
+        radial-gradient(1000px 600px at 100% 100%, #23151b, #151216);
     }
+
     html[data-theme="light"] body {
       color: var(--text);
       background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
@@ -59,9 +62,9 @@
       inset: 0;
       pointer-events: none;
       background-image:
-        radial-gradient(circle at 20% 10%, rgba(255,255,255,.35) 0 2px, transparent 3px),
-        radial-gradient(circle at 80% 30%, rgba(255,255,255,.25) 0 2px, transparent 3px),
-        radial-gradient(circle at 40% 80%, rgba(255,255,255,.2) 0 2px, transparent 3px);
+        radial-gradient(circle at 20% 10%, rgba(255, 255, 255, .35) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 30%, rgba(255, 255, 255, .25) 0 2px, transparent 3px),
+        radial-gradient(circle at 40% 80%, rgba(255, 255, 255, .2) 0 2px, transparent 3px);
       background-size: 300px 300px, 420px 420px, 360px 360px;
       mix-blend-mode: soft-light;
       z-index: 0;
@@ -93,23 +96,29 @@
       margin-top: 0.75rem;
     }
 
-    #counter .num { font-weight: 800; }
+    #counter .num {
+      font-weight: 800;
+    }
 
-    .tiny { font-size: .9rem; color: var(--muted); }
+    .tiny {
+      font-size: .9rem;
+      color: var(--muted);
+    }
 
     /* Cards */
     .card-glass {
       background: var(--glass);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,.35);
+      border: 1px solid rgba(255, 255, 255, .35);
       box-shadow: var(--shadow);
       border-radius: var(--radius-2xl);
       overflow: hidden;
     }
+
     html[data-theme="dark"] .card-glass {
       background: var(--glass-dark);
-      border-color: rgba(255,255,255,.08);
+      border-color: rgba(255, 255, 255, .08);
     }
 
     .section-title {
@@ -130,15 +139,18 @@
       padding-bottom: 4rem;
       overflow: visible;
     }
+
     .carousel-inner {
       width: calc(100% - 6rem);
       margin: 0 auto;
       min-height: var(--carousel-media-height);
     }
+
     .carousel-item {
       width: 100%;
       min-height: var(--carousel-media-height);
     }
+
     .carousel-item.active,
     .carousel-item-next,
     .carousel-item-prev {
@@ -146,6 +158,7 @@
       align-items: center;
       justify-content: center;
     }
+
     .carousel-control-prev,
     .carousel-control-next {
       top: 50%;
@@ -159,23 +172,38 @@
       justify-content: center;
       z-index: 2;
     }
-    .carousel-control-prev { left: 0; }
-    .carousel-control-next { right: 0; }
+
+    .carousel-control-prev {
+      left: 0;
+    }
+
+    .carousel-control-next {
+      right: 0;
+    }
+
     .carousel-indicators {
       bottom: .5rem;
       margin: 0;
       padding: 0 .5rem;
     }
+
     @media (max-width: 768px) {
-      .carousel-inner { width: calc(100% - 5rem); }
+      .carousel-inner {
+        width: calc(100% - 5rem);
+      }
+
       .carousel-control-prev,
       .carousel-control-next {
         width: 2.5rem;
         height: 2.5rem;
       }
     }
+
     @media (max-width: 576px) {
-      .carousel-inner { width: calc(100% - 4rem); }
+      .carousel-inner {
+        width: calc(100% - 4rem);
+      }
+
       .carousel-control-prev,
       .carousel-control-next {
         width: 2rem;
@@ -184,7 +212,11 @@
     }
 
     /* Lightbox image style */
-    .lightbox-img { width: 100%; height: 80vh; object-fit: contain; }
+    .lightbox-img {
+      width: 100%;
+      height: 80vh;
+      object-fit: contain;
+    }
 
     blockquote {
       font-family: "Sacramento", cursive;
@@ -193,36 +225,55 @@
       color: inherit;
       margin: 1.5rem 0 0;
     }
-    .quotes-wrapper { position: relative; }
+
+    .quotes-wrapper {
+      position: relative;
+    }
+
     .quote-layered {
       display: grid;
       position: relative;
       margin-bottom: 0;
     }
+
     .quote-layer {
       grid-area: 1 / 1 / 2 / 2;
       transition: opacity .25s ease;
     }
+
     .quote-layer-alt {
       opacity: 0;
       pointer-events: none;
     }
-    .quotes-wrapper.autistinha-mode .quote-layer-default { opacity: 0; }
-    .quotes-wrapper.autistinha-mode .quote-layer-alt { opacity: 1; }
-    .quotes-wrapper.autistinha-mode .quote-layer-alt .alt-autistinha::after { opacity: .85; }
+
+    .quotes-wrapper.autistinha-mode .quote-layer-default {
+      opacity: 0;
+    }
+
+    .quotes-wrapper.autistinha-mode .quote-layer-alt {
+      opacity: 1;
+    }
+
+    .quotes-wrapper.autistinha-mode .quote-layer-alt .alt-autistinha::after {
+      opacity: .85;
+    }
+
     .tdh-keyword {
       color: inherit;
       font-weight: 700;
       transition: color .2s ease, text-shadow .2s ease;
     }
+
     .tdh-keyword.active {
       color: var(--pop-color, var(--accent));
-      text-shadow: 0 0 12px rgba(255,255,255,.4);
+      text-shadow: 0 0 12px rgba(255, 255, 255, .4);
     }
+
     .name-trigger {
       cursor: pointer;
       position: relative;
     }
+
     .name-trigger::after {
       content: "";
       position: absolute;
@@ -234,6 +285,7 @@
       opacity: 0;
       transition: opacity .2s ease;
     }
+
     .name-trigger:hover::after,
     .name-trigger:focus-visible::after {
       opacity: .85;
@@ -255,31 +307,34 @@
         transform: translate3d(0, 0, 0) scale(calc(var(--size, 1) * var(--beat-scale, 1))) rotate(45deg);
         opacity: .95;
       }
+
       60% {
         transform: translate3d(var(--drift, 0px), -60vh, 0) scale(calc((var(--size, 1) + .08) * var(--beat-scale, 1))) rotate(45deg);
         opacity: .75;
       }
+
       100% {
         transform: translate3d(calc(var(--drift, 0px) * 1.4), -115vh, 0) scale(calc((var(--size, 1) + .15) * var(--beat-scale, 1))) rotate(45deg);
         opacity: 0;
       }
     }
+
     @keyframes shimmer {
-      0%, 100% {
+
+      0%,
+      100% {
         opacity: .95;
         filter:
-          drop-shadow(0 8px 18px rgba(0,0,0,.18))
-          drop-shadow(0 0 calc(28px * (var(--glow, .3) + var(--beat-glow, 0.35))) rgba(255,77,109,.45))
-          saturate(1);
+          drop-shadow(0 8px 18px rgba(0, 0, 0, .18)) drop-shadow(0 0 calc(28px * (var(--glow, .3) + var(--beat-glow, 0.35))) rgba(255, 77, 109, .45)) saturate(1);
       }
+
       50% {
         opacity: .75;
         filter:
-          drop-shadow(0 10px 20px rgba(0,0,0,.12))
-          drop-shadow(0 0 calc(34px * (var(--glow, .3) + var(--beat-glow, 0.35))) rgba(255,77,109,.65))
-          saturate(1.35);
+          drop-shadow(0 10px 20px rgba(0, 0, 0, .12)) drop-shadow(0 0 calc(34px * (var(--glow, .3) + var(--beat-glow, 0.35))) rgba(255, 77, 109, .65)) saturate(1.35);
       }
     }
+
     .heart {
       position: fixed;
       bottom: -50px;
@@ -296,259 +351,630 @@
       pointer-events: none;
       z-index: 0;
       box-shadow:
-        0 8px 16px rgba(0,0,0,.08),
+        0 8px 16px rgba(0, 0, 0, .08),
         0 0 calc(26px * (var(--glow, .3) + var(--beat-glow, 0.35))) rgba(255, 77, 109, .45);
     }
+
     html[data-theme="light"] .heart {
       mix-blend-mode: normal;
     }
-    .heart::before, .heart::after {
+
+    .heart::before,
+    .heart::after {
       content: "";
       position: absolute;
       width: calc(18px * var(--size, 1));
       height: calc(18px * var(--size, 1));
       background:
-        radial-gradient(circle at 35% 35%, rgba(255,255,255,.85), rgba(255,255,255,0) 55%),
+        radial-gradient(circle at 35% 35%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 55%),
         linear-gradient(135deg, hsla(var(--hue, 350), 90%, 70%, 1), hsla(var(--hue, 350), 80%, 55%, .85));
       border-radius: 50%;
     }
-    .heart::before { top: calc(-9px * var(--size, 1)); left: 0; }
-    .heart::after  { left: calc(-9px * var(--size, 1)); top: 0; }
+
+    .heart::before {
+      top: calc(-9px * var(--size, 1));
+      left: 0;
+    }
+
+    .heart::after {
+      left: calc(-9px * var(--size, 1));
+      top: 0;
+    }
 
     @media (min-width: 992px) {
-      .carousel-item img, .carousel-item video { max-height: min(78vh, 780px); }
+
+      .carousel-item img,
+      .carousel-item video {
+        max-height: min(78vh, 780px);
+      }
     }
 
     /* Reduce motion */
     @media (prefers-reduced-motion: reduce) {
-      .heart { animation: none !important; }
-      .sparkles { display: none; }
+      .heart {
+        animation: none !important;
+      }
+
+      .sparkles {
+        display: none;
+      }
     }
 
     /* Buttons */
-    .toolbar { gap: .5rem; }
-    .btn-heart { background: var(--accent); color: #fff; border: none; }
-    .btn-outline { border: 1px solid rgba(0,0,0,.1); }
-    html[data-theme="dark"] .btn-outline { border-color: rgba(255,255,255,.2); color: #fff; }
-    .music-control { gap: .25rem; }
-    .volume-slider { width: 140px; }
+    .toolbar {
+      gap: .5rem;
+    }
+
+    .btn-heart {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(0, 0, 0, .1);
+    }
+
+    html[data-theme="dark"] .btn-outline {
+      border-color: rgba(255, 255, 255, .2);
+      color: #fff;
+    }
+
+    .music-control {
+      gap: .25rem;
+    }
+
+    .volume-slider {
+      width: 140px;
+    }
 
     /* View toggle & timeline */
-    .view-toggle { gap: .75rem; }
+    .view-toggle {
+      gap: .75rem;
+    }
+
     .view-toggle .btn {
       border-radius: 999px;
       padding: .4rem 1.4rem;
       font-weight: 600;
     }
+
     .view-toggle .btn.active {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
-      box-shadow: 0 8px 20px rgba(0,0,0,.12);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
     }
 
     .timeline-track-wrapper {
       position: relative;
-      padding: 1rem 0 2.25rem;
+      padding: 1.25rem clamp(.75rem, 3vw, 1.85rem) 2.75rem;
+      border-radius: var(--radius-2xl);
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255, 77, 109, .08);
+      box-shadow: 0 8px 20px rgba(0,0,0,.05);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: hidden;
     }
+
+    html[data-theme="dark"] .timeline-track-wrapper {
+      background: rgba(255,255,255,.04);
+      border-color: rgba(255, 255, 255, .08);
+      box-shadow: 0 8px 20px rgba(0,0,0,.3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
     .timeline-track {
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: clamp(.9rem, 1.8vw, 1.6rem);
-      padding: 0 clamp(1rem, 5vw, 4rem);
+      gap: clamp(1.05rem, 1.8vw, 1.6rem);
+      padding: 0 clamp(.2rem, 2vw, 1rem);
+      z-index: 1;
     }
+
     .timeline-track::before {
       content: "";
       position: absolute;
       left: 50%;
       top: 0;
       bottom: 0;
-      width: 1px;
+      width: 2px;
       transform: translateX(-50%);
-      background: linear-gradient(180deg, rgba(255,77,109,.3), rgba(255,77,109,.55));
+      background: linear-gradient(180deg, rgba(255, 77, 109, .6), rgba(255, 143, 171, .32));
+      box-shadow:
+        0 0 0 6px rgba(255, 77, 109, .08),
+        0 0 24px rgba(255, 77, 109, .26);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
     }
+
     .timeline-event {
+      --marker-pad: clamp(20px, 7vw, 80px);
       display: flex;
       align-items: center;
-      gap: clamp(1rem, 2vw, 1.75rem);
       cursor: pointer;
       width: 100%;
       position: relative;
+      transition: transform .18s ease, filter .18s ease;
+      gap: clamp(.6rem, 1.4vw, 1.1rem);
     }
+
     .timeline-event.left {
       flex-direction: row;
-      justify-content: flex-end;
-      text-align: right;
-    }
-    .timeline-event.right {
-      flex-direction: row-reverse;
-      justify-content: flex-end;
+      justify-content: flex-start;
+      padding-right: var(--marker-pad);
       text-align: left;
     }
+
+    .timeline-event.right {
+      flex-direction: row-reverse;
+      justify-content: flex-start;
+      padding-left: var(--marker-pad);
+      text-align: right;
+    }
+
+    .timeline-event:hover {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, .06));
+    }
+
     .timeline-body {
-      background: var(--glass);
+      background: linear-gradient(145deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .82));
       border-radius: var(--radius-2xl);
-      padding: .9rem 1.1rem 1.35rem;
-      box-shadow: 0 10px 26px rgba(0,0,0,.08);
-      width: min(280px, 78vw);
+      padding: 1rem 1.15rem 1.3rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, .08);
+      border: 1px solid rgba(255, 77, 109, .08);
+      width: min(320px, 78vw);
       transition: transform .2s ease, box-shadow .2s ease;
+      position: relative;
+      overflow: hidden;
     }
+
     html[data-theme="dark"] .timeline-body {
-      background: var(--glass-dark);
+      background: linear-gradient(145deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .05));
+      border-color: rgba(255, 255, 255, .05);
     }
+
     .timeline-event:focus-visible .timeline-body,
     .timeline-event:hover .timeline-body {
       transform: translateY(-3px);
-      box-shadow: 0 16px 34px rgba(0,0,0,.14);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, .14);
     }
+
     .timeline-marker {
-      width: clamp(90px, 12vw, 140px);
-      position: relative;
+      width: clamp(90px, 10vw, 130px);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
+
     .timeline-marker::before {
       content: "";
       position: absolute;
-      width: 50%;
+      width: clamp(120px, 16vw, 240px);
       height: 1px;
       top: 50%;
       transform: translateY(-50%);
-      background: linear-gradient(90deg, rgba(255,77,109,.55), rgba(255,77,109,0));
+      background: linear-gradient(90deg, rgba(255, 77, 109, .55), rgba(255, 77, 109, 0));
       right: 50%;
+      z-index: 0;
     }
-    .timeline-marker::after {
+
+    .timeline-heart {
+      position: relative;
+      width: 11px;
+      height: 11px;
+      background: linear-gradient(135deg, #ff8fab, var(--accent));
+      transform: rotate(45deg);
+      border-radius: 2px;
+      box-shadow:
+        0 0 0 4px rgba(255, 77, 109, .2),
+        0 10px 24px rgba(255, 77, 109, .35);
+      z-index: 1;
+    }
+
+    .timeline-heart::before,
+    .timeline-heart::after {
       content: "";
-      width: .85rem;
-      height: .85rem;
+      position: absolute;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      border: 2px solid #fff;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(255,77,109,.18);
+      background: radial-gradient(circle at 35% 35%, #fff, var(--accent));
     }
+
+    .timeline-heart::before {
+      top: -5.5px;
+      left: 0;
+    }
+
+    .timeline-heart::after {
+      top: 0;
+      left: -5.5px;
+    }
+
     .timeline-event.right .timeline-marker::before {
       left: 50%;
       right: auto;
-      background: linear-gradient(270deg, rgba(255,77,109,.55), rgba(255,77,109,0));
+      background: linear-gradient(90deg, rgba(255, 77, 109, .55), rgba(255, 77, 109, 0));
     }
+
     .timeline-event.left .timeline-marker::before {
       right: 50%;
       left: auto;
+      background: linear-gradient(270deg, rgba(255, 77, 109, .55), rgba(255, 77, 109, 0));
     }
-    html[data-theme="dark"] .timeline-marker::after { border-color: rgba(255,255,255,.4); }
+
+    html[data-theme="dark"] .timeline-heart {
+      box-shadow:
+        0 0 0 4px rgba(255, 77, 109, .3),
+        0 10px 24px rgba(255, 77, 109, .45);
+    }
+
     .timeline-date {
       font-weight: 700;
       margin-bottom: .45rem;
       display: inline-flex;
       align-items: center;
       gap: .35rem;
+      font-size: 1rem;
+      position: relative;
     }
-    .timeline-event.left .timeline-date { justify-content: flex-end; }
+
+    .timeline-date::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      display: inline-block;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: .35;
+      transform: translateY(-1px);
+    }
+
+    .timeline-event.left .timeline-date {
+      justify-content: flex-start;
+    }
+
+    .timeline-event.right .timeline-date {
+      justify-content: flex-end;
+    }
+
     .timeline-cards {
       display: flex;
       gap: .6rem;
       flex-wrap: nowrap;
       justify-content: center;
     }
-    .timeline-event.left .timeline-cards { justify-content: flex-end; }
-    .timeline-event.right .timeline-cards { justify-content: flex-start; }
+
+    .timeline-event.left .timeline-cards {
+      justify-content: flex-start;
+    }
+
+    .timeline-event.right .timeline-cards {
+      justify-content: flex-end;
+    }
+
     .timeline-card {
       width: 110px;
       height: 140px;
       border-radius: .85rem;
       overflow: hidden;
-      box-shadow: 0 8px 22px rgba(0,0,0,.12);
-      border: 1px solid rgba(0,0,0,.05);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .12);
+      border: 1px solid rgba(0, 0, 0, .05);
       background: #fff;
       position: relative;
       transition: transform .2s ease, box-shadow .2s ease;
     }
+
     html[data-theme="dark"] .timeline-card {
-      background: rgba(255,255,255,.08);
-      border-color: rgba(255,255,255,.05);
+      background: rgba(255, 255, 255, .08);
+      border-color: rgba(255, 255, 255, .05);
     }
+
     .timeline-card img,
     .timeline-card video {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
+
+    .timeline-card .timeline-more {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(0, 0, 0, .58), rgba(0, 0, 0, .42));
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: .5px;
+      font-size: 1rem;
+    }
+
     .timeline-card.video::after {
       content: "▶";
       position: absolute;
       right: .5rem;
       bottom: .5rem;
-      background: rgba(0,0,0,.65);
+      background: rgba(0, 0, 0, .65);
       color: #fff;
       font-size: .8rem;
       border-radius: 999px;
       padding: .15rem .5rem;
     }
-    .timeline-cards.stacked { gap: 0; }
+
+    .timeline-cards.stacked {
+      gap: 0;
+    }
+
     .timeline-event.right .timeline-cards.stacked .timeline-card:not(:first-child) {
       margin-left: -26px;
     }
+
     .timeline-event.left .timeline-cards.stacked .timeline-card:not(:first-child) {
       margin-right: -26px;
     }
+
     .timeline-cards.stacked .timeline-card[data-card-order="0"] {
       transform: rotate(-3deg) translateY(-2px);
       z-index: 3;
     }
+
     .timeline-cards.stacked .timeline-card[data-card-order="1"] {
       transform: rotate(3deg);
       z-index: 2;
     }
+
     .timeline-cards.stacked .timeline-card[data-card-order="2"] {
       transform: rotate(-5deg) translateY(3px);
       z-index: 1;
     }
 
+    @media (max-width: 768px) {
+      .timeline-track-wrapper {
+        padding: 1rem;
+      }
+
+      .timeline-track {
+        padding: 0 0 0 1.6rem;
+        gap: 1.25rem;
+      }
+
+      .timeline-track::before {
+        left: .9rem;
+      }
+
+      .timeline-event,
+      .timeline-event.left,
+      .timeline-event.right {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: .85rem;
+        padding: 0 0 0 2.2rem;
+        text-align: left;
+      }
+
+      .timeline-event .timeline-marker {
+        position: absolute;
+        left: calc(.9rem - 1.6rem);
+        transform: translateX(-50%);
+      }
+
+      .timeline-event .timeline-body {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .timeline-body {
+        width: 100%;
+      }
+
+      .timeline-marker {
+        width: 2.4rem;
+        justify-content: center;
+        margin-top: .4rem;
+      }
+
+      .timeline-marker::before {
+        display: none;
+      }
+
+      .timeline-cards {
+        justify-content: flex-start;
+      }
+    }
+
     .timeline-modal-card {
       border-radius: 1.1rem;
       overflow: hidden;
-      border: 1px solid rgba(0,0,0,.08);
-      background: rgba(255,255,255,.85);
-      box-shadow: 0 18px 40px rgba(0,0,0,.15);
+      border: 1px solid rgba(0, 0, 0, .08);
+      background: rgba(255, 255, 255, .85);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .15);
       cursor: pointer;
       transition: transform .2s ease, box-shadow .2s ease;
       position: relative;
     }
+
     html[data-theme="dark"] .timeline-modal-card {
-      background: rgba(255,255,255,.08);
-      border-color: rgba(255,255,255,.08);
+      background: rgba(255, 255, 255, .08);
+      border-color: rgba(255, 255, 255, .08);
     }
-    .timeline-modal-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(0,0,0,.2); }
+
+    .timeline-modal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, .2);
+    }
+
     .timeline-modal-card img,
     .timeline-modal-card video {
       width: 100%;
       height: 220px;
       object-fit: cover;
     }
-    .timeline-modal-card .info {
-      padding: .75rem 1rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .5rem;
-      font-size: .9rem;
-    }
-    .badge-video {
-      background: rgba(0,0,0,.75);
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -40px;
+      background: var(--accent);
       color: #fff;
-      border-radius: 999px;
-      padding: .15rem .65rem;
-      font-size: .75rem;
-      text-transform: uppercase;
-      letter-spacing: .5px;
+      padding: .55rem .85rem;
+      border-radius: .65rem;
+      text-decoration: none;
+      z-index: 3000;
+      transition: top .2s ease;
     }
 
+    .skip-link:focus {
+      top: 1rem;
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    .timeline-event:focus-visible,
+    .capsule-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .timeline-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      align-items: end;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: .2rem;
+      min-width: 140px;
+      text-align: left;
+    }
+
+    .timeline-filter-field label {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .timeline-filter-field select {
+      border-radius: .65rem;
+      border: 1px solid rgba(0, 0, 0, .14);
+      padding: .4rem .6rem;
+      background: rgba(255, 255, 255, .86);
+      color: inherit;
+    }
+
+    html[data-theme="dark"] .timeline-filter-field select {
+      background: rgba(255, 255, 255, .08);
+      border-color: rgba(255, 255, 255, .18);
+      color: var(--text-dark);
+    }
+
+    .timeline-empty {
+      text-align: center;
+      padding: 1rem;
+      border: 1px dashed rgba(255, 77, 109, .35);
+      border-radius: .9rem;
+      background: rgba(255, 255, 255, .58);
+      margin-top: .75rem;
+      color: var(--muted);
+    }
+
+    html[data-theme="dark"] .timeline-empty {
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .media-fallback {
+      width: 100%;
+      height: 100%;
+      min-height: 150px;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      gap: .3rem;
+      padding: .9rem;
+      background: linear-gradient(140deg, rgba(255, 77, 109, .16), rgba(255, 143, 171, .2));
+      color: #5e2a35;
+      font-weight: 600;
+    }
+
+    .media-fallback small {
+      font-weight: 500;
+      opacity: .9;
+    }
+
+    html[data-theme="dark"] .media-fallback {
+      color: #ffdce5;
+      background: linear-gradient(140deg, rgba(255, 77, 109, .2), rgba(255, 143, 171, .08));
+    }
+
+    .capsule-list {
+      margin-top: .6rem;
+    }
+
+    .capsule-card {
+      width: 100%;
+      border: 1px solid rgba(255, 77, 109, .2);
+      border-radius: .95rem;
+      background: rgba(255, 255, 255, .78);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .08);
+      padding: .9rem 1rem;
+      text-align: left;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .capsule-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, .14);
+    }
+
+    .capsule-card[disabled] {
+      opacity: .8;
+      cursor: not-allowed;
+    }
+
+    .capsule-state {
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .2px;
+      margin-top: .35rem;
+      display: inline-flex;
+      border-radius: 999px;
+      padding: .2rem .55rem;
+      background: rgba(255, 77, 109, .12);
+      color: #8c1f36;
+    }
+
+    html[data-theme="dark"] .capsule-card {
+      background: rgba(255, 255, 255, .07);
+      border-color: rgba(255, 255, 255, .12);
+    }
+
+    html[data-theme="dark"] .capsule-state {
+      background: rgba(255, 255, 255, .1);
+      color: #ffd9e2;
+    }
   </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#mainContent">Ir para o conteúdo principal</a>
+  <div id="a11yStatus" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
   <div class="sparkles" aria-hidden="true"></div>
 
   <header class="container position-relative">
@@ -560,7 +986,8 @@
         <button id="songBtn" class="btn btn-sm btn-heart rounded-pill px-3" aria-label="Tocar nossa música">
           ♫ Nossa música
         </button>
-        <input type="range" min="0" max="100" value="100" id="volumeSlider" class="form-range volume-slider d-none" aria-label="Volume da nossa música" />
+        <input type="range" min="0" max="100" value="100" id="volumeSlider" class="form-range volume-slider d-none"
+          aria-label="Volume da nossa música" />
       </div>
       <button id="shareBtn" class="btn btn-sm btn-outline rounded-pill px-3" aria-label="Compartilhar página">
         🔗 Compartilhar
@@ -573,12 +1000,15 @@
     <div id="counter" class="mt-2">
       <span class="num" id="years">00</span> anos,
       <span class="num" id="days">00</span> dias,
-      <span class="num" id="hours">00</span>:<span class="num" id="minutes">00</span>:<span class="num" id="seconds">00</span>
-      <div class="tiny mt-1">Total: <span id="totalDays">0</span> dias juntos &middot; Próximo aniversário: <span id="nextAnniv">—</span></div>
+      <span class="num" id="hours">00</span>:<span class="num" id="minutes">00</span>:<span class="num"
+        id="seconds">00</span>
+      <div class="tiny mt-1">Total: <span id="totalDays">0</span> dias juntos &middot; Próximo aniversário: <span
+          id="nextAnniv">—</span></div>
+      <div id="counterLive" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
     </div>
   </header>
 
-  <main class="container mt-4 mt-lg-5 position-relative" style="z-index:1;">
+  <main id="mainContent" class="container mt-4 mt-lg-5 position-relative" style="z-index:1;">
     <div class="d-flex justify-content-center view-toggle mb-4">
       <button class="btn btn-outline active" id="viewCarouselBtn" data-view-mode="carousel">Modo Carrossel</button>
       <button class="btn btn-outline" id="viewTimelineBtn" data-view-mode="timeline">Modo Timeline</button>
@@ -586,51 +1016,86 @@
 
     <div id="galleryView" class="view-mode">
       <div class="row g-4 g-lg-5 align-items-stretch">
-      <!-- =====================  FOTOS  ===================== -->
-      <section id="fotos" class="col-12 col-lg-6">
-        <div class="card-glass p-3 p-md-4 h-100">
-          <h2 class="text-center section-title mb-3">Nossas Fotos</h2>
-          <div id="photoCarousel" class="carousel slide" data-bs-interval="6000">
-            <div class="carousel-indicators"></div>
-            <div class="carousel-inner rounded-4"></div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#photoCarousel" data-bs-slide="prev" aria-label="Foto anterior">
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#photoCarousel" data-bs-slide="next" aria-label="Próxima foto">
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            </button>
+        <!-- =====================  FOTOS  ===================== -->
+        <section id="fotos" class="col-12 col-lg-6">
+          <div class="card-glass p-3 p-md-4 h-100">
+            <h2 class="text-center section-title mb-3">Nossas Fotos</h2>
+            <div id="photoCarousel" class="carousel slide" data-bs-interval="6000">
+              <div class="carousel-indicators"></div>
+              <div class="carousel-inner rounded-4"></div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#photoCarousel" data-bs-slide="prev"
+                aria-label="Foto anterior">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#photoCarousel" data-bs-slide="next"
+                aria-label="Próxima foto">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- =====================  VÍDEOS  ===================== -->
-      <section id="videos" class="col-12 col-lg-6">
-        <div class="card-glass p-3 p-md-4 h-100">
-          <h2 class="text-center section-title mb-3">Nossos Vídeos</h2>
-          <div id="videoCarousel" class="carousel slide" data-bs-interval="7000">
-            <div class="carousel-indicators"></div>
-            <div class="carousel-inner rounded-4"></div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#videoCarousel" data-bs-slide="prev" aria-label="Vídeo anterior">
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#videoCarousel" data-bs-slide="next" aria-label="Próximo vídeo">
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            </button>
+        <!-- =====================  VÍDEOS  ===================== -->
+        <section id="videos" class="col-12 col-lg-6">
+          <div class="card-glass p-3 p-md-4 h-100">
+            <h2 class="text-center section-title mb-3">Nossos Vídeos</h2>
+            <div id="videoCarousel" class="carousel slide" data-bs-interval="7000">
+              <div class="carousel-indicators"></div>
+              <div class="carousel-inner rounded-4"></div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#videoCarousel" data-bs-slide="prev"
+                aria-label="Vídeo anterior">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#videoCarousel" data-bs-slide="next"
+                aria-label="Próximo vídeo">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
       </div>
     </div>
 
     <div id="timelineView" class="view-mode d-none mt-4">
-      <div class="card-glass p-3 p-md-4">
-        <h2 class="text-center section-title mb-2">Linha do Tempo</h2>
-        <p class="tiny text-center mb-4">Toque em um pacote de memórias para abrir todos os registros daquele dia.</p>
-        <div class="timeline-track-wrapper">
-          <div class="timeline-track" id="timelineTrack"></div>
+      <div class="timeline-track-wrapper">
+        <div class="text-center pb-2" style="z-index:1; position:relative;">
+          <h2 class="section-title mb-2">Linha do Tempo</h2>
+          <p class="tiny mb-3 mb-md-4">Toque em um pacote de memórias para abrir todos os registros daquele dia.</p>
+          <div class="timeline-filters" aria-label="Filtros da linha do tempo">
+            <div class="timeline-filter-field">
+              <label for="timelineYearFilter">Ano</label>
+              <select id="timelineYearFilter">
+                <option value="all">Todos</option>
+              </select>
+            </div>
+            <div class="timeline-filter-field">
+              <label for="timelineTypeFilter">Tipo</label>
+              <select id="timelineTypeFilter">
+                <option value="all">Fotos e vídeos</option>
+                <option value="photo">Somente fotos</option>
+                <option value="video">Somente vídeos</option>
+              </select>
+            </div>
+            <button class="btn btn-sm btn-outline rounded-pill px-3" id="timelineClearFilters" type="button">
+              Limpar filtros
+            </button>
+          </div>
+          <p id="timelineFilterStatus" class="tiny mb-2" aria-live="polite" aria-atomic="true"></p>
         </div>
+        <div class="timeline-track" id="timelineTrack"></div>
+        <div id="timelineEmptyState" class="timeline-empty d-none">Nenhuma memória encontrada com os filtros atuais.</div>
       </div>
     </div>
+
+    <section class="row mt-4 g-4" id="timeCapsuleSection">
+      <div class="col-12">
+        <div class="card-glass p-4">
+          <h2 class="text-center section-title mb-2">Cápsula do Tempo</h2>
+          <p class="tiny text-center mb-3">Mensagens especiais que abrem apenas na data certa.</p>
+          <div id="timeCapsuleList" class="row g-3 capsule-list"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- Frases & piadas internas -->
     <div class="row mt-4 g-4">
@@ -638,7 +1103,11 @@
         <div class="card-glass p-4 quotes-wrapper">
           <blockquote class="quote-layered">
             <span class="quote-layer quote-layer-default">
-              &ldquo;Eu <span class="tdh-keyword" style="--pop-color:#ff5ea8;">prometo</span> guardar o <span class="tdh-keyword" style="--pop-color:#fdbe34;">segredo</span> de que você é metade <span class="tdh-keyword" style="--pop-color:#66d9ff;">Tartaruga Ninja</span>, metade <span class="tdh-keyword" style="--pop-color:#7a5bff;">sereia</span> &mdash; mas 100% minha <span class="tdh-keyword" style="--pop-color:#ff8c5b;">heroína</span> subaquática.&rdquo;
+              &ldquo;Eu <span class="tdh-keyword" style="--pop-color:#ff5ea8;">prometo</span> guardar o <span
+                class="tdh-keyword" style="--pop-color:#fdbe34;">segredo</span> de que você é metade <span
+                class="tdh-keyword" style="--pop-color:#66d9ff;">Tartaruga Ninja</span>, metade <span
+                class="tdh-keyword" style="--pop-color:#7a5bff;">sereia</span> &mdash; mas 100% minha <span
+                class="tdh-keyword" style="--pop-color:#ff8c5b;">heroína</span> subaquática.&rdquo;
             </span>
             <span class="quote-layer quote-layer-alt" aria-hidden="true">
               &ldquo;Eu prometo guardar seu segredo e dizer apenas que você é minha heroína.&rdquo;
@@ -646,10 +1115,16 @@
           </blockquote>
           <blockquote class="quote-layered">
             <span class="quote-layer quote-layer-default">
-              &ldquo;De um <strong id="autistinhaTrigger" class="name-trigger tdh-keyword" tabindex="0" style="--pop-color:#00c853;">autistinha</strong> para a minha <strong id="tdhzentaTrigger" class="name-trigger tdh-keyword" tabindex="0" style="--pop-color:#ff1744;">TDHzenta</strong>: você é o <span class="tdh-keyword" style="--pop-color:#2962ff;">hiperfoco</span> mais doce que eu poderia ter.&rdquo;
+              &ldquo;De um <strong id="autistinhaTrigger" class="name-trigger tdh-keyword" tabindex="0"
+                style="--pop-color:#00c853;">autistinha</strong> para a minha <strong id="tdhzentaTrigger"
+                class="name-trigger tdh-keyword" tabindex="0" style="--pop-color:#ff1744;">TDHzenta</strong>: você é o
+              <span class="tdh-keyword" style="--pop-color:#2962ff;">hiperfoco</span> mais doce que eu poderia
+              ter.&rdquo;
             </span>
             <span class="quote-layer quote-layer-alt" aria-hidden="true">
-              &ldquo;De um <strong class="name-trigger alt-autistinha tdh-keyword" style="--pop-color:#00c853;">autistinha</strong> para a minha <strong class="name-trigger tdh-keyword" style="--pop-color:#ff1744;">TDHzenta</strong>: você é a pessoa mais importante para mim.&rdquo;
+              &ldquo;De um <strong class="name-trigger alt-autistinha tdh-keyword"
+                style="--pop-color:#00c853;">autistinha</strong> para a minha <strong class="name-trigger tdh-keyword"
+                style="--pop-color:#ff1744;">TDHzenta</strong>: você é a pessoa mais importante para mim.&rdquo;
             </span>
           </blockquote>
         </div>
@@ -668,7 +1143,8 @@
         <div class="modal-body p-0 d-flex align-items-center justify-content-center">
           <img id="lightboxImg" class="lightbox-img" alt="Foto ampliada" />
         </div>
-        <button type="button" class="btn btn-light position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Fechar">Fechar ✕</button>
+        <button type="button" class="btn btn-light position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"
+          aria-label="Fechar">Fechar ✕</button>
       </div>
     </div>
   </div>
@@ -688,12 +1164,28 @@
     </div>
   </div>
 
+  <!-- Time capsule modal -->
+  <div class="modal fade" id="timeCapsuleModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content card-glass">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="timeCapsuleModalTitle">Cápsula do Tempo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p id="timeCapsuleModalMessage" class="mb-0"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Video fullscreen modal -->
   <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
       <div class="modal-content bg-black">
         <div class="modal-header border-0">
-          <button type="button" class="btn btn-light ms-auto" data-bs-dismiss="modal" aria-label="Fechar vídeo">Fechar ✨</button>
+          <button type="button" class="btn btn-light ms-auto" data-bs-dismiss="modal" aria-label="Fechar vídeo">Fechar
+            ✨</button>
         </div>
         <div class="modal-body p-0">
           <video id="videoModalPlayer" class="w-100" controls playsinline>
@@ -741,10 +1233,25 @@
     dayjs.extend(dayjs_plugin_utc);
     dayjs.extend(dayjs_plugin_timezone);
     const tz = 'America/Sao_Paulo';
+    const APP_DATA_URL = './data/app-data.json';
+    const a11yStatus = document.getElementById('a11yStatus');
+    const counterLive = document.getElementById('counterLive');
+    const announceStatus = (message) => {
+      if (!a11yStatus) { return; }
+      a11yStatus.textContent = '';
+      setTimeout(() => { a11yStatus.textContent = message; }, 20);
+    };
 
     // === Counter / Timeline ===
-    const start = dayjs.tz('2023-06-02T00:00:00', tz);
+    let relationshipStartISO = '2023-06-02T00:00:00';
+    let start = dayjs.tz(relationshipStartISO, tz);
+    let lastCounterMinute = '';
     const pad = (v) => v.toString().padStart(2, '0');
+    const setRelationshipStart = (isoValue) => {
+      relationshipStartISO = isoValue || relationshipStartISO;
+      start = dayjs.tz(relationshipStartISO, tz);
+      updateCounter();
+    };
 
     function updateCounter() {
       const now = dayjs().tz(tz);
@@ -774,12 +1281,18 @@
       document.getElementById('seconds').textContent = pad(seconds);
       document.getElementById('totalDays').textContent = totalDays.toLocaleString('pt-BR');
       document.getElementById('nextAnniv').textContent = nextAnnivLabel;
+
+      const minuteKey = now.format('YYYY-MM-DDTHH:mm');
+      if (counterLive && minuteKey !== lastCounterMinute) {
+        lastCounterMinute = minuteKey;
+        counterLive.textContent = `${years} anos, ${days} dias e ${hours} horas juntos.`;
+      }
     }
     updateCounter();
     setInterval(updateCounter, 1000);
 
     // === Typewriter (subtle) ===
-    const phrases = [
+    let phrases = [
       'Você é meu melhor capítulo. ✨',
       'Eu te amo hoje, amanhã e sempre. 💞',
       'Obrigado por ser meu lugar favorito. 🏡',
@@ -787,7 +1300,7 @@
     ];
     let pIndex = 0;
     const tw = document.getElementById('typewriter');
-    function cyclePhrase(){
+    function cyclePhrase() {
       pIndex = (pIndex + 1) % phrases.length;
       tw.style.opacity = 0;
       setTimeout(() => { tw.textContent = phrases[pIndex]; tw.style.opacity = 1; }, 350);
@@ -817,11 +1330,12 @@
     // === Theme toggle ===
     const root = document.documentElement;
     const THEME_KEY = 'valentine-theme';
-    function setTheme(mode){ root.setAttribute('data-theme', mode); localStorage.setItem(THEME_KEY, mode); }
+    function setTheme(mode) { root.setAttribute('data-theme', mode); localStorage.setItem(THEME_KEY, mode); }
     setTheme(localStorage.getItem(THEME_KEY) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     document.getElementById('themeToggle').addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       setTheme(next);
+      announceStatus(`Tema ${next === 'dark' ? 'escuro' : 'claro'} ativado.`);
     });
 
     // === Galeria dinâmica (fotos & vídeos) ===
@@ -832,6 +1346,16 @@
     const timelineModalGallery = document.getElementById('timelineModalGallery');
     const timelineModalTitle = document.getElementById('timelineModalTitle');
     const timelineTrack = document.getElementById('timelineTrack');
+    const timelineYearFilter = document.getElementById('timelineYearFilter');
+    const timelineTypeFilter = document.getElementById('timelineTypeFilter');
+    const timelineClearFilters = document.getElementById('timelineClearFilters');
+    const timelineFilterStatus = document.getElementById('timelineFilterStatus');
+    const timelineEmptyState = document.getElementById('timelineEmptyState');
+    const timeCapsuleList = document.getElementById('timeCapsuleList');
+    const timeCapsuleModalEl = document.getElementById('timeCapsuleModal');
+    const timeCapsuleModal = timeCapsuleModalEl ? new bootstrap.Modal(timeCapsuleModalEl) : null;
+    const timeCapsuleModalTitle = document.getElementById('timeCapsuleModalTitle');
+    const timeCapsuleModalMessage = document.getElementById('timeCapsuleModalMessage');
     const videoModalEl = document.getElementById('videoModal');
     const videoModal = videoModalEl ? new bootstrap.Modal(videoModalEl) : null;
     const videoModalPlayer = document.getElementById('videoModalPlayer');
@@ -842,7 +1366,7 @@
       });
     }
 
-    const photoSlides = [
+    let photoSlides = [
       { src: './media/pics/2023-10-21/2023-10-21_photo-01.jpg', alt: 'Foto 1' },
       { src: './media/pics/2024-02-21/2024-02-21_photo-01.jpg', alt: 'Foto 2' },
       { src: './media/pics/2024-06-30/2024-06-30_photo-04.jpg', alt: 'Foto 3' },
@@ -869,7 +1393,7 @@
       { src: './media/pics/2023-07-19/2023-07-19_photo-01.jpg', alt: 'Foto 24' }
     ];
 
-    const videoSlides = [
+    let videoSlides = [
       { src: './media/vids/2023-07-08/2023-07-08_clip-01.mp4', type: 'video/mp4' },
       { src: './media/vids/2023-08-05/2023-08-05_clip-01.mp4', type: 'video/mp4' },
       { src: './media/vids/2023-08-05/2023-08-05_clip-02.mp4', type: 'video/mp4' },
@@ -886,8 +1410,144 @@
       { src: './media/vids/2025-02-15/2025-02-15_clip-01.mp4', type: 'video/mp4' }
     ];
 
+    let timeCapsules = [
+      {
+        id: 'capsule-1',
+        title: 'Primeira Cápsula',
+        unlockDate: '2025-06-12',
+        message: 'Se você abriu isso, significa que nosso amor só ficou mais forte. Obrigado por cada detalhe.'
+      },
+      {
+        id: 'capsule-2',
+        title: 'Para o próximo Dia dos Namorados',
+        unlockDate: '2026-06-12',
+        message: 'Espero que a gente releia isso rindo juntos e planejando mais memórias incríveis.'
+      },
+      {
+        id: 'capsule-3',
+        title: 'Carta para 2027',
+        unlockDate: '2027-06-12',
+        message: 'Independentemente de onde estivermos, quero sempre continuar escolhendo você.'
+      }
+    ];
+    let timelineEvents = [];
+    const timelineFilters = { year: 'all', type: 'all' };
+    const lazyVideoObserver = ('IntersectionObserver' in window)
+      ? new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) { return; }
+          const video = entry.target;
+          const source = video.querySelector('source');
+          if (source && source.dataset.src && !video.dataset.loaded) {
+            source.src = source.dataset.src;
+            source.type = source.dataset.type || source.type || 'video/mp4';
+            video.dataset.loaded = 'true';
+            video.load();
+          }
+          observer.unobserve(video);
+        });
+      }, { rootMargin: '220px 0px' })
+      : null;
+
+    const imageSupport = (() => {
+      const canvas = document.createElement('canvas');
+      const supports = (type) => {
+        try { return canvas.toDataURL(type).startsWith(`data:${type}`); }
+        catch { return false; }
+      };
+      return { avif: supports('image/avif'), webp: supports('image/webp') };
+    })();
+
+    const fallbackData = {
+      relationshipStart: relationshipStartISO,
+      typewriterPhrases: [...phrases],
+      photos: photoSlides.map((slide) => ({ ...slide })),
+      videos: videoSlides.map((slide) => ({ ...slide })),
+      timeCapsules: timeCapsules.map((capsule) => ({ ...capsule }))
+    };
+
+    const pickImageSource = (slide) => {
+      if (imageSupport.avif && slide.avifSrc) { return slide.avifSrc; }
+      if (imageSupport.webp && slide.webpSrc) { return slide.webpSrc; }
+      return slide.src;
+    };
+
+    const fallbackImageDataUrl = (message) => {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd9e4"/><stop offset="100%" stop-color="#ff9bb5"/></linearGradient></defs><rect fill="url(#g)" width="680" height="420"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="26" fill="#7a2940">${message}</text></svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    };
+
+    const bindImageFallback = (img, fallbackText, originalSrc = '') => {
+      let retriedOriginal = false;
+      const onError = () => {
+        if (originalSrc && !retriedOriginal && img.src !== originalSrc) {
+          retriedOriginal = true;
+          img.src = originalSrc;
+          return;
+        }
+        img.removeEventListener('error', onError);
+        img.srcset = '';
+        img.src = fallbackImageDataUrl(fallbackText);
+      };
+      img.addEventListener('error', onError);
+    };
+
+    const bindVideoFallback = (video, source, detail = 'Tente novamente mais tarde.') => {
+      const fallback = () => {
+        const host = video.closest('.timeline-card, .timeline-modal-card, .carousel-item, .modal-body') || video.parentElement;
+        if (!host || host.querySelector('.media-fallback')) { return; }
+        video.remove();
+        const node = document.createElement('div');
+        node.className = 'media-fallback';
+        node.innerHTML = `<span>Vídeo indisponível</span><small>${detail}</small>`;
+        host.appendChild(node);
+      };
+      video.addEventListener('error', fallback, { once: true });
+      if (source) { source.addEventListener('error', fallback, { once: true }); }
+    };
+
+    const observeVideoIfNeeded = (video) => {
+      if (lazyVideoObserver) { lazyVideoObserver.observe(video); }
+      else {
+        const source = video.querySelector('source');
+        if (source && source.dataset.src && !video.dataset.loaded) {
+          source.src = source.dataset.src;
+          source.type = source.dataset.type || source.type || 'video/mp4';
+          video.dataset.loaded = 'true';
+          video.load();
+        }
+      }
+    };
+
+    const normalizeAppData = (raw) => {
+      const data = raw && typeof raw === 'object' ? raw : {};
+      const safeArray = (value) => (Array.isArray(value) ? value : []);
+      return {
+        relationshipStart: String(data.relationshipStart || fallbackData.relationshipStart),
+        typewriterPhrases: safeArray(data.typewriterPhrases).filter(Boolean).map(String),
+        photos: safeArray(data.photos).filter((slide) => slide && slide.src),
+        videos: safeArray(data.videos).filter((slide) => slide && slide.src),
+        timeCapsules: safeArray(data.timeCapsules).filter((item) => item && item.unlockDate)
+      };
+    };
+
+    const loadAppData = async () => {
+      try {
+        const response = await fetch(APP_DATA_URL, { cache: 'no-cache' });
+        if (!response.ok) { throw new Error('Falha ao carregar JSON'); }
+        return normalizeAppData(await response.json());
+      } catch (error) {
+        console.warn('Falha no carregamento de dados externos. Usando fallback local.', error);
+        return fallbackData;
+      }
+    };
+
     const openPhotoLightbox = (src, alt = 'Foto ampliada') => {
       if (!lbImg) { return; }
+      lbImg.onerror = () => {
+        lbImg.onerror = null;
+        lbImg.src = fallbackImageDataUrl('Foto indisponível');
+      };
       lbImg.src = src;
       lbImg.alt = alt;
       lbModal.show();
@@ -896,6 +1556,7 @@
     const openVideoLightbox = (src, type = 'video/mp4') => {
       if (!videoModal || !videoModalPlayer || !videoModalSource) { return; }
       videoModalPlayer.pause();
+      videoModalPlayer.onerror = () => { announceStatus('NÃ£o foi possÃ­vel carregar esse vÃ­deo agora.'); };
       videoModalSource.src = src;
       videoModalSource.type = type;
       videoModalPlayer.load();
@@ -911,7 +1572,7 @@
       return date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
     };
 
-    function buildIndicators(id){
+    function buildIndicators(id) {
       const carousel = document.getElementById(id);
       if (!carousel) { return; }
       const inner = carousel.querySelector('.carousel-inner');
@@ -922,30 +1583,40 @@
         btn.type = 'button';
         btn.setAttribute('data-bs-target', '#' + id);
         btn.setAttribute('data-bs-slide-to', String(idx));
-        btn.setAttribute('aria-label', `${id} slide ${idx+1}`);
-        if (item.classList.contains('active')) { btn.classList.add('active'); btn.setAttribute('aria-current','true'); }
+        btn.setAttribute('aria-label', `${id} slide ${idx + 1}`);
+        if (item.classList.contains('active')) { btn.classList.add('active'); btn.setAttribute('aria-current', 'true'); }
         indicators.appendChild(btn);
       });
     }
 
     const viewButtons = document.querySelectorAll('[data-view-mode]');
+    const VIEW_MODE_KEY = 'valentine-view-mode';
     const viewContainers = {
       carousel: document.getElementById('galleryView'),
       timeline: document.getElementById('timelineView')
     };
-    function setViewMode(mode){
+    function setViewMode(mode, announce = false) {
+      const selectedMode = Object.prototype.hasOwnProperty.call(viewContainers, mode) ? mode : 'carousel';
       Object.entries(viewContainers).forEach(([key, el]) => {
         if (!el) { return; }
-        el.classList.toggle('d-none', key !== mode);
+        el.classList.toggle('d-none', key !== selectedMode);
       });
-      viewButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.viewMode === mode));
-      if (mode === 'timeline') {
+      viewButtons.forEach(btn => {
+        const active = btn.dataset.viewMode === selectedMode;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      localStorage.setItem(VIEW_MODE_KEY, selectedMode);
+      if (selectedMode === 'timeline') {
         document.querySelectorAll('#videoCarousel video').forEach(v => v.pause());
       }
+      if (announce) {
+        announceStatus(`Modo ${selectedMode === 'timeline' ? 'timeline' : 'carrossel'} ativado.`);
+      }
     }
-    viewButtons.forEach(btn => btn.addEventListener('click', () => setViewMode(btn.dataset.viewMode)));
+    viewButtons.forEach(btn => btn.addEventListener('click', () => setViewMode(btn.dataset.viewMode, true)));
 
-    function populateCarousel(id, slides, renderContent){
+    function populateCarousel(id, slides, renderContent) {
       const carousel = document.getElementById(id);
       if (!carousel) { return; }
       const inner = carousel.querySelector('.carousel-inner');
@@ -962,31 +1633,42 @@
 
     const renderPhotoSlide = (slide, idx) => {
       const img = document.createElement('img');
-      img.src = slide.src;
+      img.src = pickImageSource(slide);
+      if (slide.srcset) { img.srcset = slide.srcset; }
+      img.sizes = slide.sizes || '(max-width: 768px) 92vw, 48vw';
       img.alt = slide.alt || `Foto ${idx + 1}`;
-      img.loading = 'lazy';
+      img.loading = idx === 0 ? 'eager' : 'lazy';
+      img.fetchPriority = idx === 0 ? 'high' : 'low';
+      img.decoding = 'async';
       img.className = 'd-block w-100 rounded-4';
+      bindImageFallback(img, 'Foto indisponível', slide.src);
       img.setAttribute('data-enlarge', '');
       return img;
     };
 
-    const renderVideoSlide = (slide) => {
+    const renderVideoSlide = (slide, idx) => {
       const video = document.createElement('video');
       video.className = 'd-block w-100 rounded-4';
       video.controls = true;
       video.playsInline = true;
-      video.preload = 'metadata';
+      video.preload = idx === 0 ? 'metadata' : 'none';
+      if (slide.poster) { video.poster = slide.poster; }
       const source = document.createElement('source');
-      source.src = slide.src;
       source.type = slide.type;
+      if (idx === 0) {
+        source.src = slide.src;
+        video.dataset.loaded = 'true';
+      } else {
+        source.dataset.src = slide.src;
+        source.dataset.type = slide.type || 'video/mp4';
+      }
       video.appendChild(source);
+      if (idx !== 0) { observeVideoIfNeeded(video); }
+      bindVideoFallback(video, source);
       return video;
     };
 
-    populateCarousel('photoCarousel', photoSlides, renderPhotoSlide);
-    populateCarousel('videoCarousel', videoSlides, renderVideoSlide);
-
-    function buildTimelineEvents(){
+    function buildTimelineEvents() {
       const grouped = new Map();
       const addMedia = (slide, kind, idx) => {
         const dateKey = extractDateFromPath(slide.src);
@@ -996,6 +1678,11 @@
           src: slide.src,
           alt: slide.alt || `${kind === 'photo' ? 'Foto' : 'Vídeo'} ${idx + 1}`,
           type: slide.type,
+          avifSrc: slide.avifSrc,
+          webpSrc: slide.webpSrc,
+          srcset: slide.srcset,
+          sizes: slide.sizes,
+          poster: slide.poster,
           kind,
           date: dateKey
         });
@@ -1004,15 +1691,26 @@
       videoSlides.forEach((slide, idx) => addMedia(slide, 'video', idx));
       return [...grouped.entries()]
         .sort((a, b) => new Date(a[0]) - new Date(b[0]))
-        .map(([date, items]) => ({
-          date,
-          label: formatDateLabel(date),
-          items,
-          preview: items.slice(0, 3)
-        }));
+        .map(([date, items]) => {
+          const counts = items.reduce((acc, item) => {
+            if (item.kind === 'video') { acc.videos += 1; }
+            else { acc.photos += 1; }
+            return acc;
+          }, { photos: 0, videos: 0 });
+          return {
+            date,
+            label: formatDateLabel(date),
+            year: new Date(date).getFullYear(),
+            items,
+            preview: items.slice(0, 3),
+            photoCount: counts.photos,
+            videoCount: counts.videos,
+            totalCount: items.length
+          };
+        });
     }
 
-    function createTimelinePreview(media, cardOrder){
+    function createTimelinePreview(media, cardOrder) {
       const card = document.createElement('div');
       card.className = 'timeline-card' + (media.kind === 'video' ? ' video' : '');
       if (typeof cardOrder === 'number') {
@@ -1021,24 +1719,31 @@
       if (media.kind === 'video') {
         const video = document.createElement('video');
         video.muted = true;
-        video.preload = 'metadata';
+        video.preload = 'none';
         video.playsInline = true;
         const source = document.createElement('source');
-        source.src = media.src;
+        source.dataset.src = media.src;
+        source.dataset.type = media.type || 'video/mp4';
         source.type = media.type || 'video/mp4';
         video.appendChild(source);
+        observeVideoIfNeeded(video);
+        bindVideoFallback(video, source);
         card.appendChild(video);
       } else {
         const img = document.createElement('img');
-        img.src = media.src;
+        img.src = pickImageSource(media);
+        if (media.srcset) { img.srcset = media.srcset; }
+        img.sizes = media.sizes || '(max-width: 768px) 80vw, 120px';
         img.alt = media.alt || 'Foto';
         img.loading = 'lazy';
+        img.decoding = 'async';
+        bindImageFallback(img, 'Foto indisponível', media.src);
         card.appendChild(img);
       }
       return card;
     }
 
-    function createTimelineModalMedia(media){
+    function createTimelineModalMedia(media) {
       if (media.kind === 'video') {
         const video = document.createElement('video');
         video.muted = true;
@@ -1048,16 +1753,21 @@
         source.src = media.src;
         source.type = media.type || 'video/mp4';
         video.appendChild(source);
+        bindVideoFallback(video, source);
         return video;
       }
       const img = document.createElement('img');
-      img.src = media.src;
+      img.src = pickImageSource(media);
+      if (media.srcset) { img.srcset = media.srcset; }
+      img.sizes = media.sizes || '(max-width: 768px) 90vw, 420px';
       img.alt = media.alt || 'Foto';
       img.loading = 'lazy';
+      img.decoding = 'async';
+      bindImageFallback(img, 'Foto indisponível', media.src);
       return img;
     }
 
-    function buildTimelineView(events){
+    function buildTimelineView(events) {
       if (!timelineTrack) { return; }
       timelineTrack.innerHTML = '';
       events.forEach((event, idx) => {
@@ -1066,7 +1776,7 @@
         row.className = `timeline-event ${side}`;
         row.setAttribute('role', 'button');
         row.tabIndex = 0;
-        row.setAttribute('aria-label', `Abrir memórias de ${event.label}`);
+        row.setAttribute('aria-label', `Abrir ${event.totalCount} memórias de ${event.label}`);
 
         const body = document.createElement('div');
         body.className = 'timeline-body';
@@ -1078,8 +1788,15 @@
         const cardsWrap = document.createElement('div');
         cardsWrap.className = 'timeline-cards';
         const stacked = event.preview.length > 1;
+        const hiddenCount = Math.max(event.items.length - event.preview.length, 0);
         event.preview.forEach((media, previewIdx) => {
           const card = createTimelinePreview(media, stacked ? previewIdx : null);
+          if (hiddenCount > 0 && previewIdx === event.preview.length - 1) {
+            const more = document.createElement('span');
+            more.className = 'timeline-more';
+            more.textContent = `+${hiddenCount}`;
+            card.appendChild(more);
+          }
           cardsWrap.appendChild(card);
         });
         if (stacked) {
@@ -1091,6 +1808,10 @@
 
         const marker = document.createElement('div');
         marker.className = 'timeline-marker';
+        const markerHeart = document.createElement('span');
+        markerHeart.className = 'timeline-heart';
+        markerHeart.setAttribute('aria-hidden', 'true');
+        marker.appendChild(markerHeart);
 
         row.appendChild(body);
         row.appendChild(marker);
@@ -1106,7 +1827,7 @@
       });
     }
 
-    function openTimelineModal(event){
+    function openTimelineModal(event) {
       if (!timelineModal || !timelineModalGallery || !timelineModalTitle) { return; }
       timelineModalTitle.textContent = `Memórias de ${event.label}`;
       timelineModalGallery.innerHTML = '';
@@ -1116,18 +1837,6 @@
         const card = document.createElement('div');
         card.className = 'timeline-modal-card';
         card.appendChild(createTimelineModalMedia(media));
-        const info = document.createElement('div');
-        info.className = 'info';
-        const label = document.createElement('span');
-        label.textContent = media.alt || `${media.kind === 'photo' ? 'Foto' : 'Vídeo'} ${idx + 1}`;
-        info.appendChild(label);
-        if (media.kind === 'video') {
-          const badge = document.createElement('span');
-          badge.className = 'badge-video';
-          badge.textContent = 'Vídeo';
-          info.appendChild(badge);
-        }
-        card.appendChild(info);
         card.addEventListener('click', (evt) => {
           evt.stopPropagation();
           if (media.kind === 'photo') {
@@ -1142,24 +1851,186 @@
       timelineModal.show();
     }
 
-    const timelineEvents = buildTimelineEvents();
-    buildTimelineView(timelineEvents);
-    setViewMode('carousel');
-
-    function attachLightboxTriggers(){
-      document.querySelectorAll('[data-enlarge]').forEach(img => {
-        img.addEventListener('click', () => openPhotoLightbox(img.src, img.alt));
+    function populateTimelineYearFilterOptions() {
+      if (!timelineYearFilter) { return; }
+      const years = [...new Set(timelineEvents.map((event) => String(event.year)))]
+        .sort((a, b) => Number(b) - Number(a));
+      timelineYearFilter.innerHTML = '<option value="all">Todos</option>';
+      years.forEach((year) => {
+        const option = document.createElement('option');
+        option.value = year;
+        option.textContent = year;
+        timelineYearFilter.appendChild(option);
       });
     }
-    attachLightboxTriggers();
 
-    function attachVideoGuards(){
+    function getFilteredTimelineEvents() {
+      return timelineEvents.map((event) => {
+        if (timelineFilters.year !== 'all' && String(event.year) !== timelineFilters.year) { return null; }
+        const items = timelineFilters.type === 'all'
+          ? event.items
+          : event.items.filter((item) => item.kind === timelineFilters.type);
+        if (!items.length) { return null; }
+        const counts = items.reduce((acc, item) => {
+          if (item.kind === 'video') { acc.videos += 1; } else { acc.photos += 1; }
+          return acc;
+        }, { photos: 0, videos: 0 });
+        return {
+          ...event,
+          items,
+          preview: items.slice(0, 3),
+          photoCount: counts.photos,
+          videoCount: counts.videos,
+          totalCount: items.length
+        };
+      }).filter(Boolean);
+    }
+
+    function renderTimelineWithFilters(announce = false) {
+      const filtered = getFilteredTimelineEvents();
+      buildTimelineView(filtered);
+      if (timelineEmptyState) {
+        timelineEmptyState.classList.toggle('d-none', filtered.length > 0);
+      }
+      const totalItems = filtered.reduce((sum, event) => sum + event.totalCount, 0);
+      if (timelineFilterStatus) {
+        timelineFilterStatus.textContent = `${filtered.length} datas • ${totalItems} memÃ³rias exibidas`;
+      }
+      if (announce) {
+        announceStatus(`Filtros aplicados: ${filtered.length} datas e ${totalItems} memÃ³rias.`);
+      }
+    }
+
+    function attachTimelineFilterListeners() {
+      if (timelineYearFilter) {
+        timelineYearFilter.addEventListener('change', () => {
+          timelineFilters.year = timelineYearFilter.value;
+          renderTimelineWithFilters(true);
+        });
+      }
+      if (timelineTypeFilter) {
+        timelineTypeFilter.addEventListener('change', () => {
+          timelineFilters.type = timelineTypeFilter.value;
+          renderTimelineWithFilters(true);
+        });
+      }
+      if (timelineClearFilters) {
+        timelineClearFilters.addEventListener('click', () => {
+          timelineFilters.year = 'all';
+          timelineFilters.type = 'all';
+          if (timelineYearFilter) { timelineYearFilter.value = 'all'; }
+          if (timelineTypeFilter) { timelineTypeFilter.value = 'all'; }
+          renderTimelineWithFilters(true);
+        });
+      }
+    }
+
+    function buildTimeCapsuleCards() {
+      if (!timeCapsuleList) { return; }
+      timeCapsuleList.innerHTML = '';
+      const now = dayjs().tz(tz).startOf('day');
+      timeCapsules.forEach((capsule, idx) => {
+        const unlockDate = dayjs.tz(`${capsule.unlockDate}T00:00:00`, tz).startOf('day');
+        if (!unlockDate.isValid()) { return; }
+        const unlocked = now.diff(unlockDate, 'day') >= 0;
+        const daysLeft = Math.max(unlockDate.diff(now, 'day'), 0);
+
+        const col = document.createElement('div');
+        col.className = 'col-12 col-md-6 col-lg-4';
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'capsule-card';
+        card.setAttribute('aria-label', `${capsule.title || `Cápsula ${idx + 1}`}: ${unlocked ? 'disponível para abrir' : 'bloqueada'}`);
+
+        const title = document.createElement('div');
+        title.className = 'fw-semibold';
+        title.textContent = capsule.title || `Cápsula ${idx + 1}`;
+
+        const subtitle = document.createElement('div');
+        subtitle.className = 'tiny';
+        subtitle.textContent = `Abre em ${unlockDate.format('DD/MM/YYYY')}`;
+
+        const stateTag = document.createElement('span');
+        stateTag.className = 'capsule-state';
+        stateTag.textContent = unlocked ? 'Desbloqueada' : `Bloqueada (${daysLeft} dias)`;
+
+        card.appendChild(title);
+        card.appendChild(subtitle);
+        card.appendChild(stateTag);
+        card.addEventListener('click', () => {
+          if (!unlocked) {
+            announceStatus(`Essa cÃ¡psula abre em ${unlockDate.format('DD/MM/YYYY')}.`);
+            return;
+          }
+          if (!timeCapsuleModal || !timeCapsuleModalTitle || !timeCapsuleModalMessage) { return; }
+          timeCapsuleModalTitle.textContent = capsule.title || `Cápsula ${idx + 1}`;
+          timeCapsuleModalMessage.textContent = capsule.message || 'Mensagem indisponível.';
+          timeCapsuleModal.show();
+        });
+
+        col.appendChild(card);
+        timeCapsuleList.appendChild(col);
+      });
+    }
+
+    function attachLightboxTriggers() {
+      document.querySelectorAll('[data-enlarge]').forEach(img => {
+        img.addEventListener('click', () => openPhotoLightbox(img.currentSrc || img.src, img.alt));
+      });
+    }
+
+    function attachVideoGuards() {
       const videos = document.querySelectorAll('#videoCarousel video');
       videos.forEach(v => v.addEventListener('play', () => {
         videos.forEach(o => { if (o !== v) { o.pause(); } });
       }));
     }
-    attachVideoGuards();
+
+    function renderExperience() {
+      populateCarousel('photoCarousel', photoSlides, renderPhotoSlide);
+      populateCarousel('videoCarousel', videoSlides, renderVideoSlide);
+      timelineEvents = buildTimelineEvents();
+      populateTimelineYearFilterOptions();
+      renderTimelineWithFilters();
+      buildTimeCapsuleCards();
+      attachLightboxTriggers();
+      attachVideoGuards();
+    }
+
+    async function initializeFromData() {
+      const data = await loadAppData();
+      setRelationshipStart(data.relationshipStart || relationshipStartISO);
+      if (Array.isArray(data.typewriterPhrases) && data.typewriterPhrases.length > 0) {
+        phrases = data.typewriterPhrases.map(String);
+        pIndex = 0;
+        if (tw) { tw.textContent = phrases[0]; }
+      }
+      if (Array.isArray(data.photos) && data.photos.length > 0) {
+        photoSlides = data.photos.map((slide, idx) => ({
+          ...slide,
+          alt: slide.alt || `Foto ${idx + 1}`
+        }));
+      }
+      if (Array.isArray(data.videos) && data.videos.length > 0) {
+        videoSlides = data.videos.map((slide) => ({
+          ...slide,
+          type: slide.type || 'video/mp4'
+        }));
+      }
+      if (Array.isArray(data.timeCapsules) && data.timeCapsules.length > 0) {
+        timeCapsules = data.timeCapsules.map((capsule, idx) => ({
+          id: capsule.id || `capsule-${idx + 1}`,
+          title: capsule.title || `Cápsula ${idx + 1}`,
+          unlockDate: capsule.unlockDate,
+          message: capsule.message || 'Mensagem indisponível.'
+        }));
+      }
+      renderExperience();
+      setViewMode(localStorage.getItem(VIEW_MODE_KEY));
+    }
+
+    attachTimelineFilterListeners();
+    initializeFromData();
 
     // === Share button ===
     document.getElementById('shareBtn').addEventListener('click', async () => {
@@ -1205,4 +2076,5 @@
     });
   </script>
 </body>
+
 </html>
