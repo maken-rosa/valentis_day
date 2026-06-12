@@ -8,7 +8,7 @@
   <!-- Performance & fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Sacramento&family=Fira+Code:wght@400;600&family=Cormorant+Garamond:wght@500;600;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Sacramento&family=Fira+Code:wght@400;600&family=Cormorant+Garamond:wght@500;600;700&family=Baloo+2:wght@600;800&family=Great+Vibes&display=swap" rel="stylesheet" />
 
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -191,6 +191,91 @@
     @keyframes tdhShift { to { background-position: 220% center; } }
     html[data-theme="tdhzenta"] h1 { font-weight: 800; }
     html[data-theme="tdhzenta"] .subtitle { font-family: "Baloo 2", sans-serif; }
+
+    /* ===== THEME: Dia dos Namorados (12/06 — o site vira presente) ===== */
+    html[data-theme="namorados"] {
+      --bg: radial-gradient(1300px 850px at 50% -15%, #6b1135, #38091d 55%, #1f0511);
+      --text: #ffe9ef;
+      --muted: #e3aebf;
+      --accent: #ff5d8f;
+      --accent-2: #ffc278;
+      --glass: rgba(255, 93, 143, 0.08);
+      --glass-border: rgba(255, 178, 140, 0.32);
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+      --h1-font: "Great Vibes", cursive;
+      --h1-color: #ffb3c1;
+      --quote-font: "Great Vibes", cursive;
+      --heart-blend: screen;
+      --heart-shadow: rgba(255, 93, 143, .6);
+      --btn-outline-border: rgba(255, 195, 160, .35);
+      --btn-outline-color: #ffe9ef;
+      --card-glow: 0 0 30px rgba(255, 93, 143, .16);
+      --sparkle-opacity: 0;
+    }
+    /* título em rosa-dourado cintilante */
+    html[data-theme="namorados"] h1 {
+      background: linear-gradient(100deg, #ffb3c1 10%, #ffd9a0 35%, #ff5d8f 60%, #ffb3c1 85%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: namoradosShimmer 6s linear infinite;
+      filter: drop-shadow(0 4px 20px rgba(255, 93, 143, .4));
+    }
+    @keyframes namoradosShimmer { to { background-position: 200% center; } }
+    html[data-theme="namorados"] .section-title::before { content: "❥ "; color: var(--accent-2); }
+    html[data-theme="namorados"] #counter .num { color: var(--accent-2); }
+    /* cards com borda em gradiente rosa-dourado (vidro escuro por trás) */
+    html[data-theme="namorados"] .card-glass {
+      border-color: transparent;
+      background:
+        linear-gradient(rgba(56, 9, 29, .55), rgba(56, 9, 29, .55)) padding-box,
+        linear-gradient(130deg, rgba(255, 93, 143, .65), rgba(255, 194, 120, .55), rgba(255, 93, 143, .65)) border-box;
+    }
+    html[data-theme="namorados"] footer::after {
+      content: "12 de junho — o nosso dia. ❤";
+      display: block;
+      margin-top: .3rem;
+      color: var(--accent-2);
+    }
+
+    /* Aurora apaixonada — duas luzes suaves derivando atrás de tudo.
+       Só transform/opacity, então fica na GPU. */
+    .valentine-aurora { display: none; }
+    html[data-theme="namorados"] .valentine-aurora {
+      display: block;
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .valentine-aurora span {
+      position: absolute;
+      width: 56vmax;
+      height: 56vmax;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+      opacity: .5;
+      will-change: transform;
+      animation: auroraDrift 26s ease-in-out infinite alternate;
+    }
+    .valentine-aurora span:first-child {
+      top: -18vmax;
+      left: -12vmax;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 93, 143, .4), transparent 65%);
+    }
+    .valentine-aurora span:last-child {
+      bottom: -20vmax;
+      right: -14vmax;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 170, 100, .32), transparent 65%);
+      animation-delay: -13s;
+      animation-duration: 32s;
+    }
+    @keyframes auroraDrift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to   { transform: translate3d(9vmax, 7vmax, 0) scale(1.25); }
+    }
 
     body {
       font-family: var(--body-font);
@@ -547,6 +632,12 @@
     @media (prefers-reduced-motion: reduce) {
       .heart { animation: none !important; }
       .sparkles { display: none; }
+      .valentine-aurora span,
+      .ll-envelope,
+      .ll-seal,
+      .ll-hint,
+      .ll-fab,
+      html[data-theme="namorados"] h1 { animation: none !important; }
     }
 
     /* Buttons */
@@ -583,16 +674,206 @@
     }
     .track-menu .dropdown-item.active,
     .track-menu .dropdown-item:active { background: var(--accent); color: #fff; }
+    .sw-namorados  { background: linear-gradient(135deg,#38091d,#ff5d8f 55%,#ffc278); }
     .sw-classico   { background: linear-gradient(135deg,#ff8fab,#ff4d6d); }
     .sw-dev        { background: linear-gradient(135deg,#0d1117 50%,#7ee787 50%); }
     .sw-glow       { background: linear-gradient(135deg,#ffffff 42%,#c2a14a); }
     .sw-autistinha { background: conic-gradient(#1e88e5 0 25%,#fdd835 0 50%,#e53935 0 75%,#43a047 0); }
     .sw-tdhzenta   { background: conic-gradient(from .25turn,#ff3da6,#ff9a3a,#ffe23a,#4ade80,#2ad4ff,#a855f7,#ff3da6); }
+
+    /* ===== Cartinha-presente de Dia dos Namorados (overlay) ===== */
+    .ll-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: radial-gradient(1000px 700px at 50% 18%, rgba(107, 17, 53, .97), rgba(24, 4, 13, .985));
+      transition: opacity .6s ease;
+    }
+    .ll-overlay[hidden] { display: none; }
+    .ll-overlay.closing { opacity: 0; pointer-events: none; }
+    .ll-stage, .ll-card { grid-area: 1 / 1; }
+    .ll-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.4rem;
+      transition: opacity .4s ease, transform .4s ease;
+    }
+    .ll-overlay.reveal .ll-stage { opacity: 0; transform: scale(.85); pointer-events: none; }
+    .ll-envelope {
+      position: relative;
+      width: min(82vw, 380px);
+      aspect-ratio: 10 / 7;
+      cursor: pointer;
+      border: 0;
+      background: none;
+      padding: 0;
+      animation: llFloat 3.2s ease-in-out infinite;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes llFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .ll-back, .ll-paper, .ll-pocket, .ll-flap {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+    }
+    .ll-back { background: linear-gradient(160deg, #a8295a, #7c1840); box-shadow: 0 24px 60px rgba(0, 0, 0, .5); }
+    .ll-paper {
+      left: 6%;
+      right: 6%;
+      top: 8%;
+      bottom: 14%;
+      background: linear-gradient(#fff8f0, #ffeede);
+      border-radius: 8px;
+      transition: transform .55s ease .35s;
+    }
+    .ll-envelope.open .ll-paper { transform: translateY(-34%); }
+    .ll-pocket {
+      background: linear-gradient(200deg, #c2376e, #8f1d4a 58%);
+      clip-path: polygon(0 22%, 50% 62%, 100% 22%, 100% 100%, 0 100%);
+      border-radius: 0 0 14px 14px;
+    }
+    .ll-flap {
+      background: linear-gradient(180deg, #d44a80, #a8295a 80%);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      transform-origin: top center;
+      transition: transform .6s cubic-bezier(.6, 0, .3, 1);
+      border-radius: 14px 14px 0 0;
+    }
+    .ll-envelope.open .ll-flap { transform: rotateX(180deg); }
+    .ll-seal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(44px, 14vw, 58px);
+      height: clamp(44px, 14vw, 58px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff8caf, #d0144e 70%);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      color: #fff;
+      animation: llPulse 1.8s ease-in-out infinite;
+      transition: transform .45s ease, opacity .45s ease;
+    }
+    @keyframes llPulse {
+      0%, 100% { box-shadow: 0 4px 14px rgba(0, 0, 0, .4), 0 0 0 0 rgba(255, 93, 143, .5), inset 0 0 0 3px rgba(255, 255, 255, .18); }
+      50% { box-shadow: 0 4px 14px rgba(0, 0, 0, .4), 0 0 0 16px rgba(255, 93, 143, 0), inset 0 0 0 3px rgba(255, 255, 255, .18); }
+    }
+    .ll-envelope.open .ll-seal { transform: translate(-50%, -50%) scale(1.7); opacity: 0; }
+    .ll-hint {
+      color: #ffd3de;
+      font-size: 1rem;
+      text-align: center;
+      margin: 0;
+      animation: llPulseText 2s ease-in-out infinite;
+    }
+    @keyframes llPulseText { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+    .ll-card {
+      width: min(92vw, 460px);
+      max-height: 82vh;
+      overflow: auto;
+      background: linear-gradient(#fffaf3, #ffeede);
+      color: #5c2e40;
+      border-radius: 18px;
+      padding: clamp(1.4rem, 5vw, 2.2rem);
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+      opacity: 0;
+      transform: scale(.7) translateY(30px);
+      transition: opacity .5s ease, transform .5s cubic-bezier(.2, .8, .3, 1.1);
+      pointer-events: none;
+    }
+    .ll-overlay.reveal .ll-card { opacity: 1; transform: none; pointer-events: auto; }
+    .ll-card h2 {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.2rem, 8vw, 3rem);
+      color: #c4225a;
+      margin-bottom: .6rem;
+    }
+    .ll-card p { font-size: clamp(.95rem, 2.6vw, 1.05rem); line-height: 1.65; margin-bottom: .5rem; }
+    .ll-card .ll-sign { font-family: "Great Vibes", cursive; font-size: 1.6rem; color: #a8295a; margin-top: .6rem; }
+    .ll-open-site {
+      margin-top: 1rem;
+      border: 0;
+      border-radius: 999px;
+      padding: .65rem 1.6rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(120deg, #ff5d8f, #ff9a62);
+      box-shadow: 0 10px 26px rgba(255, 93, 143, .45);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .ll-open-site:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 32px rgba(255, 93, 143, .55); }
+    .ll-skip {
+      position: absolute;
+      top: 1rem;
+      right: 1.1rem;
+      background: none;
+      border: 0;
+      color: rgba(255, 220, 230, .7);
+      font-size: .9rem;
+    }
+    .ll-skip:hover { color: #fff; }
+    /* selo flutuante para reler a cartinha (só no tema namorados) */
+    .ll-fab {
+      position: fixed;
+      right: 1.1rem;
+      bottom: 1.1rem;
+      z-index: 1040;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 0;
+      display: none;
+      place-items: center;
+      font-size: 1.3rem;
+      background: radial-gradient(circle at 35% 30%, #ff8caf, #d0144e 75%);
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(208, 20, 78, .5);
+      animation: llPulse 2.4s ease-in-out infinite;
+    }
+    html[data-theme="namorados"] .ll-fab { display: grid; }
+
+    /* Mini corações que explodem no toque (só no tema namorados) */
+    .tap-heart {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background: linear-gradient(135deg, hsla(var(--hue, 348), 90%, 70%, 1), hsla(var(--hue, 348), 80%, 55%, .9));
+      transform: rotate(45deg);
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 1500;
+      animation: tapBurst .9s ease-out forwards;
+    }
+    .tap-heart::before, .tap-heart::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: inherit;
+    }
+    .tap-heart::before { top: -6px; left: 0; }
+    .tap-heart::after { left: -6px; top: 0; }
+    @keyframes tapBurst {
+      0% { transform: translate(0, 0) rotate(45deg) scale(.4); opacity: 1; }
+      100% { transform: translate(var(--tx, 0px), var(--ty, -40px)) rotate(45deg) scale(1); opacity: 0; }
+    }
   </style>
 </head>
 
 <body>
   <div class="sparkles" aria-hidden="true"></div>
+  <div class="valentine-aurora" aria-hidden="true"><span></span><span></span></div>
 
   <header class="container position-relative">
     <div class="d-flex justify-content-end toolbar">
@@ -601,6 +882,7 @@
           <span id="themeLabel">🎨 Tema</span>
         </button>
         <ul class="dropdown-menu dropdown-menu-end theme-menu shadow">
+          <li><button class="dropdown-item" type="button" data-theme-set="namorados"><span class="swatch sw-namorados"></span>❤️‍🔥 Dia dos Namorados</button></li>
           <li><button class="dropdown-item" type="button" data-theme-set="classico"><span class="swatch sw-classico"></span>🌸 Clássico</button></li>
           <li><button class="dropdown-item" type="button" data-theme-set="dev"><span class="swatch sw-dev"></span>💻 Modo Dev</button></li>
           <li><button class="dropdown-item" type="button" data-theme-set="glow"><span class="swatch sw-glow"></span>✨ Modo Glow</button></li>
@@ -898,6 +1180,29 @@
     Feito com <span style="color: var(--accent)">♥</span> especialmente para você.
   </footer>
 
+  <!-- Cartinha-surpresa de Dia dos Namorados -->
+  <div id="loveLetter" class="ll-overlay" hidden>
+    <button type="button" class="ll-skip" id="llSkip">pular ✕</button>
+    <div class="ll-stage">
+      <button type="button" class="ll-envelope" id="llEnvelope" aria-label="Abrir a carta de Dia dos Namorados">
+        <span class="ll-back"></span>
+        <span class="ll-paper"></span>
+        <span class="ll-pocket"></span>
+        <span class="ll-flap"></span>
+        <span class="ll-seal" aria-hidden="true">❤</span>
+      </button>
+      <p class="ll-hint">Chegou uma cartinha para você — toque para abrir 💌</p>
+    </div>
+    <div class="ll-card" role="dialog" aria-label="Carta de Dia dos Namorados">
+      <h2>Feliz Dia dos Namorados!</h2>
+      <p>Hoje é 12 de junho, e eu não podia deixar passar: três anos, uma clínica brilhando, um carro, uma casa com as nossas chaves&hellip; e você, que continua sendo a melhor parte de tudo.</p>
+      <p>Por isso, hoje o nosso cantinho se vestiu de nós. Esse tema é o seu presente: feito de código, carinho e muito amor.</p>
+      <p class="ll-sign">— do seu autistinha, para a minha TDHzenta ♾️</p>
+      <button type="button" class="ll-open-site" id="llOpen">Ver meu presente ✨</button>
+    </div>
+  </div>
+  <button type="button" class="ll-fab" id="llFab" aria-label="Reler a cartinha de Dia dos Namorados">💌</button>
+
   <!-- Lightbox modal -->
   <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
@@ -917,12 +1222,18 @@
     // Per-theme heart behaviour (hue range, density, speed)
     const HEART_THEMES = {
       classico:   { hueMin: 330, hueMax: 360, max: 18, interval: 1800, durMin: 9,  durMax: 17 },
+      namorados:  { hueMin: 335, hueMax: 360, max: 24, interval: 1300, durMin: 8,  durMax: 15, goldChance: 0.25 },
       dev:        { hueMin: 135, hueMax: 158, max: 12, interval: 2300, durMin: 10, durMax: 18 },
       glow:       { hueMin: 40,  hueMax: 48,  max: 16, interval: 1900, durMin: 10, durMax: 18 },
       autistinha: { shape: 'image', max: 12, interval: 2200, durMin: 12, durMax: 20 },
       tdhzenta:   { hueMin: 0,   hueMax: 360, max: 26, interval: 1100, durMin: 7,  durMax: 14 },
     };
     let heartCfg = HEART_THEMES.classico;
+
+    // goldChance mistura corações rosa-dourados (tema namorados)
+    const pickHue = () => (heartCfg.goldChance && Math.random() < heartCfg.goldChance)
+      ? rand(36, 46)
+      : rand(heartCfg.hueMin, heartCfg.hueMax);
 
     const spawnHeart = () => {
       if (document.querySelectorAll('.heart').length >= heartCfg.max) return;
@@ -939,7 +1250,7 @@
       if (heartCfg.shape === 'image') {
         heart.classList.add('imgheart');
       } else {
-        heart.style.setProperty('--hue', rand(heartCfg.hueMin, heartCfg.hueMax).toFixed(0));
+        heart.style.setProperty('--hue', pickHue().toFixed(0));
       }
       document.body.appendChild(heart);
       setTimeout(() => heart.remove(), duration * 1000);
@@ -960,7 +1271,7 @@
           h.classList.add('imgheart');
         } else {
           h.classList.remove('imgheart');
-          h.style.setProperty('--hue', rand(heartCfg.hueMin, heartCfg.hueMax).toFixed(0));
+          h.style.setProperty('--hue', pickHue().toFixed(0));
         }
       });
       restartStream();
@@ -1027,12 +1338,21 @@
       'Obrigada por ser meu lugar favorito. 🏡',
       'Nós dois: meu plano perfeito. ♾️'
     ];
+    const namoradosPhrases = [
+      'Hoje é 12 de junho — e todo dia é nosso. ❤️‍🔥',
+      'Meu presente favorito é acordar amando você. 🎁',
+      'Você é meu hiperfoco favorito, hoje em dose dupla. 💘',
+      'Três anos, uma casa e um amor do tamanho do mundo. 🏡',
+    ];
     let pIndex = 0;
     const tw = document.getElementById('typewriter');
+    const activePhrases = () =>
+      document.documentElement.getAttribute('data-theme') === 'namorados' ? namoradosPhrases : phrases;
     function cyclePhrase(){
-      pIndex = (pIndex + 1) % phrases.length;
+      const list = activePhrases();
+      pIndex = (pIndex + 1) % list.length;
       tw.style.opacity = 0;
-      setTimeout(() => { tw.textContent = phrases[pIndex]; tw.style.opacity = 1; }, 350);
+      setTimeout(() => { tw.textContent = list[pIndex]; tw.style.opacity = 1; }, 350);
     }
     setInterval(cyclePhrase, 4500);
 
@@ -1056,10 +1376,117 @@
       ['mouseleave', 'blur'].forEach(evt => autistinhaTrigger.addEventListener(evt, () => toggleAutistinhaMode(false)));
     }
 
-    // === Theme system (5 skins — same content, full reskin) ===
+    // === Cartinha-presente de Dia dos Namorados ===
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const llOverlay = document.getElementById('loveLetter');
+    const llEnvelope = document.getElementById('llEnvelope');
+
+    function openLoveLetter() {
+      llOverlay.hidden = false;
+      llOverlay.classList.remove('closing', 'reveal');
+      llEnvelope.classList.remove('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function revealLetter() {
+      if (llEnvelope.classList.contains('open')) return;
+      llEnvelope.classList.add('open');
+      setTimeout(() => llOverlay.classList.add('reveal'), reducedMotion ? 0 : 700);
+    }
+    function closeLoveLetter(withConfetti) {
+      if (withConfetti && !reducedMotion) burstConfetti();
+      llOverlay.classList.add('closing');
+      document.body.style.overflow = '';
+      setTimeout(() => { llOverlay.hidden = true; llOverlay.classList.remove('closing'); }, 650);
+    }
+    llEnvelope.addEventListener('click', revealLetter);
+    document.getElementById('llOpen').addEventListener('click', () => closeLoveLetter(true));
+    document.getElementById('llSkip').addEventListener('click', () => closeLoveLetter(false));
+    document.getElementById('llFab').addEventListener('click', openLoveLetter);
+
+    // Confete de corações — canvas temporário, removido ao fim da festa
+    function burstConfetti() {
+      const canvas = document.createElement('canvas');
+      canvas.style.cssText = 'position:fixed;inset:0;z-index:2100;pointer-events:none;';
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      ctx.scale(dpr, dpr);
+      const colors = ['#ff5d8f', '#ffc278', '#ff8caf', '#ffe3ec', '#ff9a62'];
+      const parts = Array.from({ length: 90 }, () => {
+        const angle = rand(0, Math.PI * 2);
+        const speed = rand(3, 11);
+        return {
+          x: innerWidth / 2,
+          y: innerHeight / 2,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          size: rand(6, 12),
+          rot: rand(0, Math.PI * 2),
+          vr: rand(-0.18, 0.18),
+          color: colors[Math.floor(rand(0, colors.length))],
+        };
+      });
+      const DUR = 2600;
+      const t0 = performance.now();
+      function drawHeart(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        const s = p.size;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.25);
+        ctx.bezierCurveTo(-s * 0.55, -s * 0.85, -s * 1.15, -s * 0.1, 0, s * 0.75);
+        ctx.bezierCurveTo(s * 1.15, -s * 0.1, s * 0.55, -s * 0.85, 0, -s * 0.25);
+        ctx.fill();
+        ctx.restore();
+      }
+      function tick(t) {
+        const elapsed = t - t0;
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        ctx.globalAlpha = elapsed > DUR - 500 ? Math.max(0, (DUR - elapsed) / 500) : 1;
+        for (const p of parts) {
+          p.vy += 0.16;
+          p.vx *= 0.99;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          drawHeart(p);
+        }
+        if (elapsed < DUR) requestAnimationFrame(tick);
+        else canvas.remove();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Mini corações onde ela tocar (só no tema namorados)
+    let lastBurst = 0;
+    document.addEventListener('pointerdown', (e) => {
+      if (document.documentElement.getAttribute('data-theme') !== 'namorados' || reducedMotion) return;
+      if (!llOverlay.hidden) return;
+      const now = performance.now();
+      if (now - lastBurst < 150 || document.querySelectorAll('.tap-heart').length > 36) return;
+      lastBurst = now;
+      for (let i = 0; i < 7; i++) {
+        const m = document.createElement('span');
+        m.className = 'tap-heart';
+        m.style.left = e.clientX + 'px';
+        m.style.top = e.clientY + 'px';
+        m.style.setProperty('--hue', rand(335, 360).toFixed(0));
+        m.style.setProperty('--tx', rand(-70, 70).toFixed(0) + 'px');
+        m.style.setProperty('--ty', rand(-90, -20).toFixed(0) + 'px');
+        document.body.appendChild(m);
+        setTimeout(() => m.remove(), 950);
+      }
+    }, { passive: true });
+
+    // === Theme system (6 skins — same content, full reskin) ===
     const root = document.documentElement;
     const THEME_KEY = 'valentine-theme';
     const THEMES = {
+      namorados:  { label: '❤️‍🔥 Namorados' },
       classico:   { label: '🌸 Clássico' },
       dev:        { label: '💻 Modo Dev' },
       glow:       { label: '✨ Modo Glow' },
@@ -1068,6 +1495,9 @@
     };
     const themeLabel = document.getElementById('themeLabel');
     const themeItems = document.querySelectorAll('[data-theme-set]');
+    const h1El = document.querySelector('h1');
+    const baseH1 = h1El.textContent;
+    const baseTitle = document.title;
 
     function setTheme(mode){
       if (!THEMES[mode]) mode = 'classico';
@@ -1076,11 +1506,26 @@
       if (themeLabel) themeLabel.textContent = THEMES[mode].label;
       themeItems.forEach(it => it.classList.toggle('active', it.dataset.themeSet === mode));
       if (window.__setHeartTheme) window.__setHeartTheme(mode);
+      // No tema namorados a página inteira vira o presente do dia 12/06
+      const namorados = mode === 'namorados';
+      h1El.textContent = namorados ? 'Feliz Dia dos Namorados, meu Amor!' : baseH1;
+      document.title = namorados ? 'Feliz Dia dos Namorados 💖 · Nosso Dia' : baseTitle;
+      if (tw) { pIndex = 0; tw.textContent = activePhrases()[0]; }
     }
 
-    // Apply saved theme; migrate old light/dark values → classico
+    // 12/06: o site amanhece vestido de Dia dos Namorados (1x por ano);
+    // depois disso a escolha dela volta a valer normalmente.
+    const today = dayjs().tz(tz);
+    const takeoverKey = 'valentine-namorados-takeover-' + today.year();
+    const isDiaDosNamorados = today.format('MM-DD') === '06-12';
     const savedTheme = localStorage.getItem(THEME_KEY);
-    setTheme(THEMES[savedTheme] ? savedTheme : 'classico');
+    let initialTheme = THEMES[savedTheme] ? savedTheme : 'classico';
+    if (isDiaDosNamorados && !localStorage.getItem(takeoverKey)) {
+      initialTheme = 'namorados';
+      localStorage.setItem(takeoverKey, '1');
+      openLoveLetter();
+    }
+    setTheme(initialTheme);
 
     themeItems.forEach(it => it.addEventListener('click', () => setTheme(it.dataset.themeSet)));
 
